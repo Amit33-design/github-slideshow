@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Free in-browser PDF editor: edit text, annotate, redact, sign, fill forms, merge and convert Word, PDF and images. Files never leave your device.">
+<meta name="description" content="Free in-browser PDF editor: edit text, sign, fill forms, stamp, watermark, number pages, compress, merge, split, redact and convert Word, PDF and images. Files never leave your device.">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
 <title>Folio PDF Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -230,6 +230,69 @@ kbd { font: 11.5px var(--f-mono); background: var(--panel-2); border: 1px solid 
 @keyframes sp { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } }
 
+/* all-tools home */
+.brand { border: 0; background: none; padding: 0; color: inherit; cursor: pointer; }
+#mode-home { overflow: auto; }
+.hub { width: 100%; box-sizing: border-box; max-width: 1120px; margin: 0 auto; padding: 18px 4px 40px; display: flex; flex-direction: column; gap: 26px; }
+.hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 26px 12px 4px; }
+.hero h1 { margin: 0; font: 600 clamp(26px, 4.2vw, 42px)/1.1 var(--f-head); letter-spacing: -.02em; text-wrap: balance; max-width: 18ch; }
+.hero p { margin: 0; color: var(--muted); font-size: 16px; max-width: 56ch; text-wrap: pretty; }
+.hacts { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+.btn.big { height: 48px; padding: 0 22px; font-size: 15px; border-radius: 10px; }
+.hsub { font-size: 12.5px; color: var(--muted); }
+.tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.tcard { text-align: left; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; gap: 4px 12px; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; color: var(--fg); transition: border-color .15s, box-shadow .15s, transform .15s; }
+.tcard:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: 0 6px 20px rgba(16,24,40,.08); transform: translateY(-1px); }
+.tcard .ti { grid-row: span 2; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; }
+.tcard .ti .ic { width: 21px; height: 21px; }
+.tcard .tt { font: 600 15px var(--f-head); align-self: end; }
+.tcard .td { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.t-blue { background: color-mix(in srgb, #2351c9 14%, transparent); color: #2351c9; }
+.t-violet { background: color-mix(in srgb, #7a3fd1 14%, transparent); color: #7a3fd1; }
+.t-green { background: color-mix(in srgb, #1b7f4d 14%, transparent); color: #1b7f4d; }
+.t-amber { background: color-mix(in srgb, #b86e00 16%, transparent); color: #b06800; }
+.t-red { background: color-mix(in srgb, #c62828 13%, transparent); color: #c62828; }
+:root[data-theme="dark"] .tcard .ti, :root:not([data-theme="light"]) .tcard .ti { filter: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tcard .ti { filter: brightness(1.6) saturate(.9); } }
+.hfoot { margin: 0; display: flex; gap: 8px; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; }
+.hub.dragover { outline: 2px dashed var(--accent); outline-offset: 6px; border-radius: 12px; }
+
+/* more menu */
+.menu { position: fixed; z-index: 45; min-width: 250px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 6px; box-shadow: 0 16px 40px rgba(16,24,40,.18); display: flex; flex-direction: column; }
+.menu button { display: flex; align-items: center; gap: 10px; border: 0; background: none; text-align: left; padding: 9px 10px; border-radius: 8px; font-size: 13.5px; }
+.menu button:hover, .menu button:focus-visible { background: var(--panel-2); }
+.menu button span { flex: 1; }
+.menu kbd { font-size: 10.5px; }
+
+/* find */
+.findbar { position: sticky; top: 10px; left: 0; z-index: 7; height: 0; display: flex; justify-content: flex-end; padding-right: 14px; }
+.findbar .fb { display: flex; align-items: center; gap: 2px; height: max-content; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 4px 4px 4px 10px; box-shadow: 0 6px 20px rgba(16,24,40,.16); }
+.findbar input { border: 0; background: none; width: 190px; height: 30px; outline: none; padding: 0 6px; }
+.findbar .fcount { font-size: 12px; color: var(--muted); min-width: 52px; text-align: right; font-variant-numeric: tabular-nums; padding-right: 4px; }
+.findbar .tb { height: 30px; min-width: 30px; }
+.finding .floathint { display: none; }
+.fhit { position: absolute; background: rgba(255, 200, 0, .38); outline: 1px solid rgba(214, 150, 0, .7); border-radius: 2px; pointer-events: none; mix-blend-mode: multiply; }
+.fhit.cur { background: rgba(255, 140, 0, .55); outline: 2px solid #e07800; }
+
+/* stamps, watermarks */
+.stamps { display: flex; gap: 4px; align-items: center; }
+.stamps button { height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.stamps button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.o-text.bdr { border-radius: 3px; }
+.o-wm { position: absolute; white-space: pre; pointer-events: none; font-family: Helvetica, Arial, sans-serif; font-weight: 700; line-height: 1; transform-origin: 50% 50%; user-select: none; }
+.dlg .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dlg .field input[type=text], .dlg .field input[type=number] { height: 38px; border: 1px solid var(--line); border-radius: 7px; padding: 0 10px; background: var(--panel); box-sizing: border-box; width: 100%; }
+.dlg .field input[type=range] { accent-color: var(--accent); }
+.dlg .opts { display: flex; flex-direction: column; gap: 8px; }
+.dlg .opt { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; cursor: pointer; }
+.dlg .opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.dlg .opt input { margin-top: 3px; accent-color: var(--accent); }
+.dlg .opt b { display: block; font-weight: 600; }
+.dlg .opt small { color: var(--muted); font-size: 12.5px; }
+.dlg .acts .left { margin-right: auto; }
+.dlg .wmprev { background: var(--desk); border-radius: 8px; height: 150px; display: grid; place-items: center; overflow: hidden; }
+.dlg .wmprev div { width: 104px; height: 140px; background: #fff; box-shadow: var(--paper-shadow); position: relative; overflow: hidden; }
+.dlg .wmprev span { position: absolute; left: 50%; top: 50%; font: 700 14px Helvetica, Arial, sans-serif; white-space: pre; transform-origin: 50% 50%; }
 @media (max-width: 1240px) { .tb.tool { min-width: 46px; padding: 0 4px; } .tb.tool .lbl { font-size: 10.5px; } }
 @media (max-width: 1080px) { .work { grid-template-columns: 140px minmax(0,1fr); } .side { display: none; } }
 @media (max-width: 760px) {
@@ -243,6 +306,24 @@ kbd { font: 11.5px var(--f-mono); background: var(--panel-2); border: 1px solid 
   .modes button { flex: 1; justify-content: center; padding: 7px 8px; font-size: 13px; }
   .modes .l { display: none; } .modes .s { display: inline; }
   .privacy { display: none; }
+  .hub { padding-top: 6px; gap: 18px; }
+  .hero { padding-top: 14px; }
+  .hero p { font-size: 14.5px; }
+  .hacts .btn { flex: 1 1 100%; justify-content: center; }
+  .tgrid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tcard { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; padding: 12px; gap: 6px; }
+  .tcard .ti { grid-row: auto; width: 36px; height: 36px; }
+  .tcard .tt { font-size: 14px; }
+  .tcard .td { font-size: 12px; }
+  .menu { left: 8px !important; right: 8px; top: auto !important; bottom: max(8px, env(safe-area-inset-bottom, 0px)); min-width: 0; border-radius: 16px; padding: 8px; }
+  .menu button { padding: 12px 12px; font-size: 15px; }
+  .menu kbd { display: none; }
+  .findbar { padding-right: 8px; padding-left: 8px; }
+  .findbar .fb { width: 100%; }
+  .findbar input { flex: 1; width: auto; min-width: 0; }
+  .dlg .grid2 { grid-template-columns: 1fr; }
+  .g-file .lbl { display: none; }
+  .g-file #bPages .lbl { display: inline; }
 
   /* editor: top actions · page · properties · tool dock (thumb-reachable) */
   #mode-edit { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto minmax(0,1fr) auto auto; grid-template-areas: "file hist" "work work" "props props" "tools tools"; padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
@@ -291,8 +372,9 @@ kbd { font: 11.5px var(--f-mono); background: var(--panel-2); border: 1px solid 
 <body>
 
 <header class="top">
-  <div class="brand"><span class="mark"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></span><span class="bt">Folio <small>PDF Studio</small></span></div>
+  <button class="brand" id="bHome" type="button" title="All tools"><span class="mark"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></span><span class="bt">Folio <small>PDF Studio</small></span></button>
   <nav class="modes" role="tablist" aria-label="Tools">
+    <button role="tab" data-mode="home" aria-selected="false" class="d-only"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg><span class="l">All tools</span></button>
     <button role="tab" data-mode="edit" aria-selected="true"><span class="l">Edit PDF</span><span class="s">Edit</span></button>
     <button role="tab" data-mode="w2p" aria-selected="false"><span class="l">Word to PDF</span><span class="s">Word→PDF</span></button>
     <button role="tab" data-mode="p2w" aria-selected="false"><span class="l">PDF to Word</span><span class="s">PDF→Word</span></button>
@@ -301,12 +383,41 @@ kbd { font: 11.5px var(--f-mono); background: var(--panel-2); border: 1px solid 
   <div class="privacy"><span class="dot"></span>Files are processed in your browser and never uploaded</div>
 </header>
 
+<!-- ============ ALL TOOLS ============ -->
+<section class="mode" id="mode-home" hidden>
+  <div class="hub">
+    <div class="hero">
+      <h1>Every PDF tool you need, private in your browser</h1>
+      <p>Edit, sign, convert, compress and organize PDFs. Your files are processed on this device: nothing is uploaded and there is no sign-up.</p>
+      <div class="hacts"><button class="btn primary big" id="hOpen"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v7M8.5 14.5h7"/></svg>Choose a file</button><button class="btn big" id="hSample">Try it with a sample</button></div>
+      <span class="hsub">PDF, Word (.docx) or image · or drop a file anywhere on this page</span>
+    </div>
+    <div class="tgrid">
+      <button class="tcard" data-go="act:edit"><span class="ti t-blue"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span><span class="tt">Edit PDF</span><span class="td">Change existing text, add text, images and shapes.</span></button>
+      <button class="tcard" data-go="act:sign"><span class="ti t-blue"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17c2-3 4-9 6-9s0 8 2 8 3-5 5-5 1 3 4 3"/><path d="M3 21h18"/></svg></span><span class="tt">Fill & sign</span><span class="td">Type into forms, add your signature, dates and check marks.</span></button>
+      <button class="tcard" data-go="act:merge"><span class="ti t-violet"><svg class="ic" viewBox="0 0 24 24"><path d="M8 4H5v16h3M16 4h3v16h-3M9 12h6M12 9l3 3-3 3"/></svg></span><span class="tt">Merge PDF</span><span class="td">Combine several PDFs into one, in the order you want.</span></button>
+      <button class="tcard" data-go="act:split"><span class="ti t-violet"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8.3 8.6 20 18.5M8.3 15.4 20 5.5"/></svg></span><span class="tt">Split PDF</span><span class="td">Pull out a range of pages, or save every page separately.</span></button>
+      <button class="tcard" data-go="act:organize"><span class="ti t-violet"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="9" rx="1"/><rect x="13.5" y="3" width="7.5" height="9" rx="1"/><rect x="3" y="15" width="7.5" height="6" rx="1"/><rect x="13.5" y="15" width="7.5" height="6" rx="1"/></svg></span><span class="tt">Organize pages</span><span class="td">Reorder, rotate, delete and insert pages.</span></button>
+      <button class="tcard" data-go="act:compress"><span class="ti t-green"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v6m0 0-3-3m3 3 3-3M12 21v-6m0 0-3 3m3-3 3 3M4 12h16"/></svg></span><span class="tt">Compress PDF</span><span class="td">Shrink a PDF so it is easier to email and upload.</span></button>
+      <button class="tcard" data-go="act:watermark"><span class="ti t-amber"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M9.5 16.5l6-6" stroke-dasharray="2 2"/></svg></span><span class="tt">Add watermark</span><span class="td">Stamp text such as CONFIDENTIAL across your pages.</span></button>
+      <button class="tcard" data-go="act:pagenum"><span class="ti t-amber"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M11 17h3M12.5 17v-5l-1.5 1"/></svg></span><span class="tt">Page numbers</span><span class="td">Number your pages, with the position and style you pick.</span></button>
+      <button class="tcard" data-go="act:redact"><span class="ti t-red"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="10" rx="1" fill="currentColor"/></svg></span><span class="tt">Redact</span><span class="td">Black out sensitive details so they are removed for good.</span></button>
+      <button class="tcard" data-go="act:ocr"><span class="ti t-red"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 10h8M8 14h5"/></svg></span><span class="tt">Edit a scan (OCR)</span><span class="td">Recognize the text in a scanned page so you can edit it.</span></button>
+      <button class="tcard" data-go="mode:w2p"><span class="ti t-green"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M9 10l1 5 2-4 2 4 1-5"/></svg></span><span class="tt">Word to PDF</span><span class="td">Turn a .docx document into a PDF.</span></button>
+      <button class="tcard" data-go="mode:p2w"><span class="ti t-green"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M9 15v-5h1.6a1.6 1.6 0 0 1 0 3.2H9"/></svg></span><span class="tt">PDF to Word</span><span class="td">Turn a PDF into an editable .docx document.</span></button>
+      <button class="tcard" data-go="mode:i2p"><span class="ti t-green"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="m4 15 4-4 4 4 3-3 5 5"/><circle cx="15.5" cy="9.5" r="1"/></svg></span><span class="tt">Images to PDF</span><span class="td">Turn photos and scans into one PDF.</span></button>
+    </div>
+    <p class="hfoot"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Works offline once loaded. Files never leave your device.</p>
+  </div>
+</section>
+
 <!-- ============ EDITOR ============ -->
 <section class="mode" id="mode-edit">
   <div class="bar" role="toolbar" aria-label="Editor">
     <div class="grp g-file">
       <button class="tb" id="bOpen" title="Open a PDF, Word or image file (Ctrl+O)"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="lbl">Open</span></button>
       <button class="tb d-only" id="bInsert" title="Append pages from another PDF (merge)"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v7M8.5 14.5h7"/></svg><span class="lbl">Merge</span></button>
+      <button class="tb" id="bMore" aria-haspopup="menu" aria-expanded="false" title="More tools"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/></svg><span class="lbl d-only">More</span></button>
       <button class="tb m-only" id="bPages" aria-expanded="false" title="Show pages"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3" width="11" height="14" rx="1.5"/><path d="M9 21h9.5a1.5 1.5 0 0 0 1.5-1.5V8"/></svg><span class="lbl">Pages</span><span class="badge" id="pagesBadge">1</span></button>
     </div>
     <div class="grp g-hist">
@@ -319,6 +430,7 @@ kbd { font: 11.5px var(--f-mono); background: var(--panel-2); border: 1px solid 
       <button class="tb tool" data-tool="edittext" title="Edit existing text (E)"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><span class="lbl">Edit text</span></button>
       <button class="tb tool" data-tool="text" title="Add text (T)"><svg class="ic" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span class="lbl">Add text</span></button>
       <button class="tb tool" id="bSign" title="Add signature"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17c2-3 4-9 6-9s0 8 2 8 3-5 5-5 1 3 4 3"/><path d="M3 21h18"/></svg><span class="lbl">Sign</span></button>
+      <button class="tb tool" data-tool="stamp" title="Stamp: check mark, cross, date, Approved… (K)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 4h6l-1 7h4a2 2 0 0 1 2 2v2H4v-2a2 2 0 0 1 2-2h4z"/><path d="M5 20h14"/></svg><span class="lbl">Stamp</span></button>
       <button class="tb tool" data-tool="draw" title="Draw freehand (D)"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17c3-6 6 2 9-4s5-6 9-2"/></svg><span class="lbl">Draw</span></button>
       <button class="tb tool" data-tool="highlight" title="Highlight (H)"><svg class="ic" viewBox="0 0 24 24"><path d="m15 4 5 5-9 9H6v-5z"/><path d="M4 21h9"/></svg><span class="lbl">Highlight</span></button>
       <button class="tb tool" data-tool="whiteout" title="White-out — cover content with white (W)"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="17" height="11" rx="1.5"/><path d="M7 10h6" stroke-dasharray="2 2"/></svg><span class="lbl">White-out</span></button>
@@ -339,6 +451,7 @@ kbd { font: 11.5px var(--f-mono); background: var(--panel-2); border: 1px solid 
     <label class="pp p-text"><span class="pl">Size</span><input type="number" id="pSize" aria-label="Font size" min="4" max="144" step="0.5" value="14"></label>
     <button class="tb pp p-text" id="pBold" aria-pressed="false" title="Bold" aria-label="Bold"><b>B</b></button>
     <button class="tb pp p-text" id="pItalic" aria-pressed="false" title="Italic" aria-label="Italic"><i style="font-family:Georgia,serif">I</i></button>
+    <span class="pp p-stamp stamps" id="stampKinds" role="group" aria-label="Stamp"></span>
     <span class="pp p-color swatches" id="swatches" role="group" aria-label="Color"></span>
     <label class="pp p-color custom" title="Custom color"><span class="pl">Custom</span><input type="color" id="pColor" aria-label="Custom color" value="#111111"></label>
     <label class="pp p-stroke"><span class="pl">Line</span><input type="number" id="pStroke" aria-label="Line width" min="0.5" max="20" step="0.5" value="2"></label>
@@ -370,6 +483,7 @@ kbd { font: 11.5px var(--f-mono); background: var(--panel-2); border: 1px solid 
       </div>
     </aside>
     <main class="viewer" id="viewer" tabindex="-1">
+      <div class="findbar" id="findbar" hidden><div class="fb" role="search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" id="findIn" placeholder="Find in document" aria-label="Find in document" enterkeyhint="search"><span class="fcount" id="findCount"></span><button class="tb" id="findPrev" aria-label="Previous match"><svg class="ic" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button><button class="tb" id="findNext" aria-label="Next match"><svg class="ic" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><button class="tb" id="findClose" aria-label="Close find"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
       <div class="floathint"><span id="floathint"></span></div>
       <div class="welcome" id="welcome" hidden>
         <div class="wtxt"><strong>This is a sample document.</strong><span>Open your own PDF, Word file or photo to start editing. Nothing is uploaded.</span></div>
@@ -477,6 +591,18 @@ kbd { font: 11.5px var(--f-mono); background: var(--panel-2); border: 1px solid 
 <input type="file" id="fOpen" accept="application/pdf,.pdf,.docx,image/*" hidden>
 <input type="file" id="fInsert" accept="application/pdf,.pdf" hidden>
 <input type="file" id="fImage" accept="image/*" hidden>
+<input type="file" id="fMerge" accept="application/pdf,.pdf" multiple hidden>
+<div class="menu" id="moreMenu" role="menu" aria-label="More tools" hidden>
+  <button role="menuitem" data-m="find"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Find text</span><kbd>Ctrl F</kbd></button>
+  <button role="menuitem" data-m="watermark"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M9.5 16.5l6-6" stroke-dasharray="2 2"/></svg><span>Add watermark</span></button>
+  <button role="menuitem" data-m="pagenum"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M11 17h3M12.5 17v-5l-1.5 1"/></svg><span>Add page numbers</span></button>
+  <button role="menuitem" data-m="compress"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v6m0 0-3-3m3 3 3-3M12 21v-6m0 0-3 3m3-3 3 3M4 12h16"/></svg><span>Compress PDF</span></button>
+  <button role="menuitem" data-m="rotateall"><svg class="ic" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Rotate all pages</span></button>
+  <button role="menuitem" data-m="extract"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7v18h10V8z"/><path d="M12 10v7m0 0-3-3m3 3 3-3"/></svg><span>Extract pages</span></button>
+  <button role="menuitem" data-m="split"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8.3 8.6 20 18.5M8.3 15.4 20 5.5"/></svg><span>Split into single pages</span></button>
+  <button role="menuitem" data-m="merge"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v7M8.5 14.5h7"/></svg><span>Add pages from another PDF</span></button>
+  <button role="menuitem" data-m="toword"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M9 15v-5h1.6a1.6 1.6 0 0 1 0 3.2H9"/></svg><span>Convert to Word</span></button>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="modalRoot"></div>
 
@@ -552,7 +678,7 @@ const S = {
   widgets: [], formValues: {},
   zoom: 1, tool: "select", sel: null, editing: null, pending: null,
   undo: [], redo: [], fileName: "", sample: false, cur: 0,
-  props: { font: "Helvetica", size: 14, bold: false, italic: false, color: "#111111", hl: "#ffd400", stroke: 2 },
+  props: { font: "Helvetica", size: 14, bold: false, italic: false, color: "#111111", hl: "#ffd400", stroke: 2, stamp: "check", sc: "#2351c9" },
   dirty: false,
 };
 let pageEls = [];
@@ -572,8 +698,9 @@ const TOOL_NOTES = {
   box: "Drag to draw a rectangle outline. Color and stroke come from the bar above.",
   draw: "Draw freehand with mouse, pen or finger.",
   place: "Click on a page to place the image or signature.",
+  stamp: "Pick a stamp above (check mark, cross, today's date or a word stamp), then tap each place it should go. Switch to Select to move one.",
 };
-const HINTS = { edittext: "Tap or click a line of text to edit it", text: "Tap or click the page to add text", highlight: "Drag to highlight", whiteout: "Drag to white-out", redact: "Drag over content to redact", box: "Drag to draw a rectangle", draw: "Draw on the page", place: "Tap or click where the item should go" };
+const HINTS = { edittext: "Tap or click a line of text to edit it", text: "Tap or click the page to add text", highlight: "Drag to highlight", whiteout: "Drag to white-out", redact: "Drag over content to redact", box: "Drag to draw a rectangle", draw: "Draw on the page", place: "Tap or click where the item should go", stamp: "Tap where the stamp should go" };
 
 /* ---------------- page geometry (user space ↔ viewer) ---------------- */
 function pageInfo(pg) {
@@ -698,7 +825,7 @@ async function openAnyFile(file, append) {
 
 /* ---------------- rendering: viewer ---------------- */
 const io = new IntersectionObserver(ents => { for (const e of ents) if (e.isIntersecting) renderCanvas(+e.target.dataset.i); }, { root: $("#viewer"), rootMargin: "600px 0px" });
-function rebuild() { buildViewer(); buildThumbs(); updInfo(); }
+function rebuild() { buildViewer(); buildThumbs(); updInfo(); if (F.q.trim()) doFind(F.q, false); }
 function buildViewer() {
   io.disconnect(); const host = $("#pages"); host.replaceChildren(); pageEls = [];
   S.pages.forEach((pg, i) => {
@@ -754,6 +881,11 @@ function renderOverlay(i) {
   }
   for (const o of pg.objs) { const el = objEl(o, info, s); if (el) ov.append(el); }
   if (pg.src === 0 && !pg.blank) for (const w of S.widgets) if (w.page === pg.index) ov.append(widgetEl(w, info, s, i));
+  if (F.hits.length && !pg.blank) {
+    const items = S.srcs[pg.src].text[pg.index] || [];
+    F.hits.forEach((hit, n) => { if (hit.i !== i) return; const r = hitRect(info, items[hit.k], hit, s); if (!r) return;
+      const d = h("div", "fhit" + (n === F.k ? " cur" : "")); Object.assign(d.style, { left: r.l + "px", top: r.t + "px", width: r.w + "px", height: r.h + "px" }); ov.append(d); });
+  }
   if (S.editing && S.editing.page === i) mountEditor(i);
 }
 function objEl(o, info, s) {
@@ -769,6 +901,11 @@ function objEl(o, info, s) {
     }
     return svg;
   }
+  if (o.type === "wm") {
+    const el = h("div", "o-wm", { textContent: o.text }); const [cx, cy] = u2v(info, o.cx, o.cy, s);
+    Object.assign(el.style, { left: cx + "px", top: cy + "px", fontSize: o.size * s + "px", color: o.color, opacity: o.op, transform: `translate(-50%, -50%) rotate(${info.R - o.ang}deg)` });
+    return el;
+  }
   const v = (o.type === "text" || o.type === "image") ? placeRect(info, o, s) : viewRect(info, o.r, s);
   const el = h("div", "o o-" + o.type + (sel ? " sel" : "")); el.dataset.oid = o.id;
   Object.assign(el.style, { left: v.l + "px", top: v.t + "px", width: v.w + "px", height: v.h + "px" }); rotStyle(el, v);
@@ -777,6 +914,7 @@ function objEl(o, info, s) {
     Object.assign(el.style, { fontFamily: CSSF[o.font], fontSize: o.size * s + "px", fontWeight: o.bold ? 700 : 400, fontStyle: o.italic ? "italic" : "normal", color: o.color, padding: PAD * s + "px" });
     if (o.nowrap) { el.style.whiteSpace = "pre"; el.style.width = ""; el.style.minWidth = v.w + "px"; } // an edited line stays one line, like the original
     el.textContent = o.text; if (!o.text) el.classList.add("empty");
+    if (o.bdr) { const bw = Math.max(1, 1.6 * s); el.classList.add("bdr"); el.style.border = `${bw}px solid ${o.color}`; el.style.padding = `${Math.max(0, PAD * s - bw)}px ${Math.max(0, (PAD + STAMP_INSET) * s - bw)}px`; }
     if (S.editing && S.editing.id === o.id) el.style.visibility = "hidden";
   } else if (o.type === "highlight") el.style.background = hexA(o.color, 0.4);
   else if (o.type === "box") el.style.border = `${Math.max(1, o.width * s)}px solid ${o.color}`;
@@ -973,7 +1111,7 @@ function onDown(e, i) {
   S.cur = i; markCurThumb();
   if (S.editing) { finishEdit(); S.swallowUntil = performance.now() + 700; if (S.tool !== "select") return; } // this tap only closes the editor
   const tool = S.tool;
-  if (tool === "edittext" || tool === "text" || tool === "place") return; // handled in onTap, so a finger can still scroll the page
+  if (tool === "edittext" || tool === "text" || tool === "place" || tool === "stamp") return; // handled in onTap, so a finger can still scroll the page
 
   if (tool === "select") {
     const oe = t.closest("[data-oid]");
@@ -1065,6 +1203,7 @@ function onTap(e, i) {
     }
     return onTapText(i, x, y);
   }
+  if (tool === "stamp") { placeStamp(i, x, y); return; }
   if (tool === "place" && S.pending) {
     const im = S.images[S.pending.img]; const wpt = S.pending.width; const hpt = wpt * im.h / im.w;
     pushUndo(); const o = { id: uid(), type: "image", R: info.R, img: S.pending.img, r: rectFromView(info, x - wpt * s / 2, y - hpt * s / 2, wpt * s, hpt * s, s) };
@@ -1101,19 +1240,21 @@ function setTool(t) {
 function selObj() { return S.sel ? findObj(S.sel.page, S.sel.id) : null; }
 const INK = ["#111111", "#2351c9", "#c62828", "#1b7f3b", "#e65100"];
 const HL = ["#ffd400", "#7be07b", "#ff9ec7", "#7cc4ff", "#ffad5c"];
-const CTX_NAME = { select: "Select", edittext: "Edit text", text: "Add text", highlight: "Highlight", whiteout: "White-out", redact: "Redact", box: "Shape", draw: "Draw", place: "Place" };
+const CTX_NAME = { select: "Select", edittext: "Edit text", text: "Add text", highlight: "Highlight", whiteout: "White-out", redact: "Redact", box: "Shape", draw: "Draw", place: "Place", stamp: "Stamp" };
 const OBJ_NAME = { text: "Text", box: "Shape", ink: "Drawing", highlight: "Highlight", image: "Image", whiteout: "White-out", redact: "Redaction" };
 // Which controls make sense right now: the selected item's, otherwise the active tool's.
 function propCtx() {
   const o = selObj(); const k = o ? o.type : S.tool;
-  const text = k === "text" || k === "edittext", hl = k === "highlight", line = k === "box" || k === "draw" || k === "ink";
-  return { o, text, hl, line, color: text || hl || line };
+  const text = k === "text" || k === "edittext", hl = k === "highlight", line = k === "box" || k === "draw" || k === "ink", stamp = k === "stamp";
+  return { o, text, hl, line, stamp, color: text || hl || line || stamp };
 }
 function updProps() {
   const c = propCtx(), o = c.o, p = S.props;
   $$("#props .p-text").forEach(e => e.hidden = !c.text);
   $$("#props .p-color").forEach(e => e.hidden = !c.color);
   $$("#props .p-stroke").forEach(e => e.hidden = !c.line);
+  $$("#props .p-stamp").forEach(e => e.hidden = !c.stamp);
+  if (c.stamp) { const sk = $("#stampKinds"); sk.replaceChildren(); for (const [k, lbl] of STAMPS) { const b = h("button", "", { type: "button", textContent: lbl }); b.setAttribute("aria-pressed", S.props.stamp === k); b.onclick = () => { S.props.stamp = k; updProps(); }; sk.append(b); } }
   $("#pDelete").hidden = !o;
   $("#ctxLabel").textContent = o ? "Selected " + (OBJ_NAME[o.type] || "item").toLowerCase() : (c.color ? CTX_NAME[S.tool] : "");
   $("#hint").textContent = o || c.color ? "" : (HINTS[S.tool] || "Pick a tool to start editing, or click something you added to move it.");
@@ -1122,7 +1263,7 @@ function updProps() {
   $("#pFont").value = src && src.font || p.font; $("#pSize").value = src && src.size || p.size;
   $("#pBold").setAttribute("aria-pressed", !!(src && src.type === "text" ? src.bold : p.bold));
   $("#pItalic").setAttribute("aria-pressed", !!(src && src.type === "text" ? src.italic : p.italic));
-  const cur = (src && src.color || (c.hl ? p.hl : p.color)).toLowerCase();
+  const cur = (src && src.color || (c.hl ? p.hl : c.stamp ? p.sc : p.color)).toLowerCase();
   $("#pColor").value = cur; $("#pStroke").value = src && src.width || p.stroke;
   const sw = $("#swatches"); sw.replaceChildren();
   for (const col of c.hl ? HL : INK) {
@@ -1131,7 +1272,7 @@ function updProps() {
   }
 }
 function applyProp(k, v) {
-  if (k === "color" && propCtx().hl) S.props.hl = v; else S.props[k] = v; const o = selObj(); if (!o) return;
+  const pc = propCtx(); if (k === "color" && pc.hl) S.props.hl = v; else if (k === "color" && pc.stamp && !pc.o) S.props.sc = v; else S.props[k] = v; const o = selObj(); if (!o) return;
   const map = { font: "font", size: "size", bold: "bold", italic: "italic", color: "color", stroke: "width" };
   const field = map[k]; const ok = o.type === "text" ? ["font", "size", "bold", "italic", "color"].includes(k) : (o.type === "box" || o.type === "ink") ? ["color", "stroke"].includes(k) : o.type === "highlight" ? k === "color" : false;
   if (!ok) return; pushUndo(); o[field] = v; renderOverlay(S.sel.page); if (o.type === "text") syncTextHeights(S.sel.page);
@@ -1276,8 +1417,247 @@ $$("#pgacts [data-pa]").forEach(b => b.onclick = () => {
 const toolsEl = $("#tools");
 const updDockFade = () => toolsEl.classList.toggle("atend", toolsEl.scrollLeft + toolsEl.clientWidth >= toolsEl.scrollWidth - 4);
 toolsEl.addEventListener("scroll", updDockFade, { passive: true }); window.addEventListener("resize", updDockFade);
-$("#wOpen").onclick = () => $("#fOpen").click();
+$("#wOpen").onclick = () => { hubAct = null; $("#fOpen").click(); };
 window.addEventListener("beforeunload", e => { if (S.dirty && !S.sample) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------------- stamps ---------------- */
+const STAMPS = [["check", "✓ Check"], ["cross", "✗ Cross"], ["date", "Date"], ["APPROVED", "Approved"], ["PAID", "Paid"], ["DRAFT", "Draft"], ["CONFIDENTIAL", "Confidential"]];
+const STAMP_INSET = 4; // horizontal room inside a word stamp's box
+const mctx = document.createElement("canvas").getContext("2d");
+function measure(text, size, bold, fontName = "Helvetica") { mctx.font = `${bold ? "700 " : ""}${size}px ${CSSF[fontName]}`; return mctx.measureText(text).width; }
+function today() {
+  const d = new Date(); let t = "";
+  try { t = d.toLocaleDateString(navigator.language || "en-US", { year: "numeric", month: "short", day: "numeric" }); } catch {}
+  return t && !san(t).includes("?") ? t : d.toISOString().slice(0, 10); // standard PDF fonts can't draw every script's digits
+}
+function placeStamp(i, x, y) {
+  const pg = S.pages[i], info = pageInfo(pg), s = S.zoom, kind = S.props.stamp, col = S.props.sc;
+  pushUndo(); let o;
+  if (kind === "check" || kind === "cross") {
+    const L = 16 * s, shape = kind === "check" ? [[0, .55], [.36, .92], [1, .05]] : [[0, 0], [1, 1], [.5, .5], [1, 0], [0, 1]]; // the cross retraces its centre so it stays one stroke
+    o = { id: uid(), type: "ink", color: col, width: 2.2, pts: shape.map(([a, b]) => v2u(info, x - L / 2 + a * L, y - L / 2 + b * L, s).map(n => +n.toFixed(2))) };
+  } else {
+    const date = kind === "date", text = date ? today() : kind, size = date ? 13 : 15, bold = !date;
+    const w = measure(text, size, bold) + 2 * (PAD + (date ? 0 : STAMP_INSET)) + 4, hh = size * 1.25 + 2 * PAD;
+    o = { id: uid(), type: "text", R: info.R, text, font: "Helvetica", size, bold, italic: false, color: col, nowrap: true, bdr: !date, r: rectFromView(info, x - w * s / 2, y - hh * s / 2, w * s, hh * s, s) };
+  }
+  pg.objs.push(o); renderOverlay(i); updInfo();
+}
+
+/* ---------------- dialogs ---------------- */
+function dialog(html, cls = "") {
+  const m = h("div", "modal"); const d = h("div", "dlg " + cls); d.innerHTML = html; m.append(d); $("#modalRoot").append(m);
+  const close = () => { m.remove(); document.removeEventListener("keydown", onKey, true); };
+  const onKey = e => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
+  document.addEventListener("keydown", onKey, true); m.addEventListener("pointerdown", e => { if (e.target === m) close(); });
+  return { d, close };
+}
+const pagePick = (id, label = "Pages") => `<label class="field"><span>${label}</span><select id="${id}"><option value="all">All pages</option><option value="cur">Current page only</option><option value="skip1">All except the first page</option><option value="range">Choose pages…</option></select></label><label class="field" id="${id}R" hidden><span>Page numbers (for example 1-3, 6)</span><input type="text" id="${id}In"></label>`;
+function wirePagePick(d, id) { const sel = $("#" + id, d); sel.onchange = () => { $("#" + id + "R", d).hidden = sel.value !== "range"; }; }
+function pickedPages(d, id) {
+  const v = $("#" + id, d).value, n = S.pages.length;
+  if (v === "cur") return [S.cur]; if (v === "skip1") return S.pages.map((_, i) => i).slice(1);
+  if (v === "range") { const r = parseRange($("#" + id + "In", d).value, n); if (!r) toast(`Enter page numbers between 1 and ${n}`, true); return r; }
+  return S.pages.map((_, i) => i);
+}
+
+/* watermark */
+function openWatermark() {
+  const has = S.pages.some(p => p.objs.some(o => o.type === "wm"));
+  const { d, close } = dialog(`<h2>Add watermark</h2>
+    <label class="field"><span>Text</span><input type="text" id="wmT" value="CONFIDENTIAL" maxlength="60"></label>
+    <div class="wmprev"><div><span id="wmP"></span></div></div>
+    <div class="grid2">
+      <label class="field"><span>Size</span><select id="wmS"><option value=".45">Small</option><option value=".65" selected>Medium</option><option value=".85">Large</option></select></label>
+      <label class="field"><span>Direction</span><select id="wmA"><option value="d">Diagonal</option><option value="h">Horizontal</option></select></label>
+      <label class="field"><span>Color</span><select id="wmC"><option value="#7a8291">Gray</option><option value="#c62828">Red</option><option value="#2351c9">Blue</option><option value="#111111">Black</option></select></label>
+      <label class="field"><span>Opacity <b id="wmOv">25%</b></span><input type="range" id="wmO" min="8" max="70" value="25"></label>
+    </div>
+    ${pagePick("wmPg")}
+    <div class="acts">${has ? '<button class="btn left" id="wmDel">Remove watermark</button>' : ""}<button class="btn" id="wmNo">Cancel</button><button class="btn primary" id="wmOk">Add watermark</button></div>`);
+  wirePagePick(d, "wmPg");
+  const prev = () => { const sp = $("#wmP", d); sp.textContent = $("#wmT", d).value || " "; sp.style.color = $("#wmC", d).value; sp.style.opacity = $("#wmO", d).value / 100; $("#wmOv", d).textContent = $("#wmO", d).value + "%";
+    const ang = $("#wmA", d).value === "d" ? Math.atan2(140, 104) * 180 / Math.PI : 0; const diag = $("#wmA", d).value === "d" ? Math.hypot(104, 140) : 104;
+    const fs = Math.min(60, diag * +$("#wmS", d).value / Math.max(1, measure(sp.textContent, 1, true))); sp.style.fontSize = fs + "px"; sp.style.transform = `translate(-50%, -50%) rotate(${-ang}deg)`; };
+  d.addEventListener("input", prev); d.addEventListener("change", prev); prev();
+  const t = $("#wmT", d); t.focus(); t.select();
+  $("#wmNo", d).onclick = close;
+  if (has) $("#wmDel", d).onclick = () => { pushUndo(); S.pages.forEach(p => p.objs = p.objs.filter(o => o.type !== "wm")); close(); rebuild(); toast("Watermark removed"); };
+  $("#wmOk", d).onclick = () => {
+    const text = t.value.trim(); if (!text) { toast("Type the watermark text", true); return; }
+    const pages = pickedPages(d, "wmPg"); if (!pages) return;
+    pushUndo();
+    for (const i of pages) {
+      const pg = S.pages[i], info = pageInfo(pg), vs = viewSize(info, 1); const diagonal = $("#wmA", d).value === "d";
+      const span = diagonal ? Math.hypot(vs.w, vs.h) : vs.w; const size = Math.min(160, Math.max(10, span * +$("#wmS", d).value / measure(text, 1, true)));
+      const viewAng = diagonal ? Math.atan2(vs.h, vs.w) * 180 / Math.PI : 0; // rising to the right, as the page is seen
+      pg.objs = pg.objs.filter(o => o.type !== "wm");
+      pg.objs.unshift({ id: uid(), type: "wm", text, size: +size.toFixed(1), color: $("#wmC", d).value, op: $("#wmO", d).value / 100, ang: info.R + viewAng, cx: info.x0 + info.W / 2, cy: info.y0 + info.H / 2 });
+    }
+    close(); rebuild(); toast(`Watermark added to ${pages.length} page${pages.length > 1 ? "s" : ""}`);
+  };
+}
+
+/* page numbers */
+function openPageNumbers() {
+  const has = S.pages.some(p => p.objs.some(o => o.pn));
+  const { d, close } = dialog(`<h2>Add page numbers</h2>
+    <div class="grid2">
+      <label class="field"><span>Position</span><select id="pnPos"><option value="bc">Bottom center</option><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="tc">Top center</option><option value="tr">Top right</option><option value="tl">Top left</option></select></label>
+      <label class="field"><span>Format</span><select id="pnFmt"><option value="n">1</option><option value="pn">Page 1</option><option value="pnN" selected>Page 1 of ${S.pages.length}</option><option value="nN">1 / ${S.pages.length}</option></select></label>
+      <label class="field"><span>Start at</span><input type="number" id="pnStart" value="1" min="0" max="9999"></label>
+      <label class="field"><span>Text size</span><select id="pnSize"><option value="9">Small</option><option value="10.5" selected>Medium</option><option value="13">Large</option></select></label>
+    </div>
+    ${pagePick("pnPg", "Number these pages")}
+    <p style="margin:0;color:var(--muted);font-size:13px">Numbers are added as text you can still move or edit. Adding them again replaces the old ones.</p>
+    <div class="acts">${has ? '<button class="btn left" id="pnDel">Remove page numbers</button>' : ""}<button class="btn" id="pnNo">Cancel</button><button class="btn primary" id="pnOk">Add page numbers</button></div>`);
+  wirePagePick(d, "pnPg");
+  $("#pnNo", d).onclick = close;
+  if (has) $("#pnDel", d).onclick = () => { pushUndo(); S.pages.forEach(p => p.objs = p.objs.filter(o => !o.pn)); close(); rebuild(); toast("Page numbers removed"); };
+  $("#pnOk", d).onclick = () => {
+    const pages = pickedPages(d, "pnPg"); if (!pages) return;
+    const pos = $("#pnPos", d).value, fmt = $("#pnFmt", d).value, size = +$("#pnSize", d).value, start = Math.max(0, Math.round(+$("#pnStart", d).value || 1));
+    const total = start + pages.length - 1;
+    pushUndo(); S.pages.forEach(p => p.objs = p.objs.filter(o => !o.pn));
+    pages.forEach((i, k) => {
+      const n = start + k, txt = fmt === "n" ? `${n}` : fmt === "pn" ? `Page ${n}` : fmt === "pnN" ? `Page ${n} of ${total}` : `${n} / ${total}`;
+      const pg = S.pages[i], info = pageInfo(pg), vs = viewSize(info, 1), m = 28;
+      const w = measure(txt, size, false) + 2 * PAD + 4, hh = size * 1.25 + 2 * PAD;
+      const l = pos[1] === "c" ? (vs.w - w) / 2 : pos[1] === "r" ? vs.w - m - w : m, t = pos[0] === "b" ? vs.h - m * 0.75 - hh : m * 0.75;
+      pg.objs.push({ id: uid(), type: "text", pn: true, R: info.R, text: txt, font: "Helvetica", size, bold: false, italic: false, color: "#333333", nowrap: true, r: rectFromView(info, l, t, w, hh, 1) });
+    });
+    close(); rebuild(); toast(`Numbered ${pages.length} page${pages.length > 1 ? "s" : ""}`);
+  };
+}
+
+/* compress */
+function openCompress() {
+  const { d, close } = dialog(`<h2>Compress PDF</h2>
+    <p style="margin:0;color:var(--muted)">Your edits are included. You'll see the new size before it is saved.</p>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="cz" value="light"><span><b>Light</b><small>Removes unused data. Text stays selectable; the size drops a little or not at all.</small></span></label>
+      <label class="opt"><input type="radio" name="cz" value="balanced" checked><span><b>Balanced</b><small>Good for email. Pages are saved as clear images, so text can no longer be selected.</small></span></label>
+      <label class="opt"><input type="radio" name="cz" value="strong"><span><b>Strong</b><small>Smallest file. Pages are saved as lower-quality images; fine for reading on screen.</small></span></label>
+    </div>
+    <div class="acts"><button class="btn" id="czNo">Cancel</button><button class="btn primary" id="czOk">Compress</button></div>`);
+  $("#czNo", d).onclick = close;
+  $("#czOk", d).onclick = () => { const lv = $("input[name=cz]:checked", d).value; close(); compressPdf(lv); };
+}
+async function compressPdf(level) {
+  return busy("Compressing…", async setLabel => {
+    const bytes = await buildPdf(); let out;
+    if (level === "light") { const doc = await PDFDocument.load(bytes); out = await doc.save({ useObjectStreams: true }); }
+    else {
+      const q = level === "strong" ? { k: 1.15, q: 0.5 } : { k: 1.7, q: 0.72 };
+      const src = await pdfjsLib.getDocument({ data: bytes.slice(), isEvalSupported: false }).promise; const nd = await PDFDocument.create();
+      for (let n = 1; n <= src.numPages; n++) {
+        setLabel(`Compressing page ${n} of ${src.numPages}…`);
+        const pg = await src.getPage(n), v1 = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: q.k });
+        const c = h("canvas"); c.width = Math.round(vp.width); c.height = Math.round(vp.height); const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+        await pg.render({ canvasContext: ctx, viewport: vp, annotationMode: pdfjsLib.AnnotationMode.ENABLE }).promise;
+        const im = await nd.embedJpg(dataUrlBytes(c.toDataURL("image/jpeg", q.q))); nd.addPage([v1.width, v1.height]).drawImage(im, { x: 0, y: 0, width: v1.width, height: v1.height });
+      }
+      src.destroy(); out = await nd.save();
+    }
+    if (out.length >= bytes.length * 0.97) { toast(`This PDF is already compact (${fmtBytes(bytes.length)}), so ${level} compression can't make it smaller.${level !== "strong" ? " Try Strong." : ""}`, true); return; }
+    const pct = Math.round((1 - out.length / bytes.length) * 100);
+    if (await saveFile(baseName(S.fileName) + "-compressed.pdf", new Blob([out], { type: "application/pdf" }))) toast(`Compressed from ${fmtBytes(bytes.length)} to ${fmtBytes(out.length)} (${pct}% smaller)`);
+  });
+}
+
+/* ---------------- find ---------------- */
+const F = { q: "", hits: [], k: -1, seq: 0 };
+function hitRect(info, it, hit, s) {
+  if (!it || !uprightOn(it, info)) return null; const [bx, by] = u2v(info, it.e, it.f, s); const cw = it.w / Math.max(1, it.str.length);
+  return { l: bx + hit.j * cw * s - 1, t: by - it.size * 0.95 * s, w: hit.n * cw * s + 2, h: it.size * 1.22 * s };
+}
+async function doFind(q, jump = true) {
+  const seq = ++F.seq; F.q = q; const ql = q.trim().toLowerCase(); const hits = [];
+  if (ql) for (let i = 0; i < S.pages.length; i++) {
+    const pg = S.pages[i]; if (pg.blank) continue; const items = await textItems(pg); if (seq !== F.seq) return;
+    const info = pageInfo(pg);
+    items.forEach((it, k) => { if (!uprightOn(it, info)) return; const low = it.str.toLowerCase(); for (let j = low.indexOf(ql); j >= 0; j = low.indexOf(ql, j + ql.length)) hits.push({ i, k, j, n: ql.length }); });
+  }
+  F.hits = hits; F.k = hits.length ? Math.min(Math.max(F.k, 0), hits.length - 1) : -1; if (jump && hits.length) F.k = 0;
+  pageEls.forEach((_, i) => renderOverlay(i)); updFindCount(); if (jump && hits.length) goHit(F.k);
+}
+function updFindCount() { $("#findCount").textContent = !F.q.trim() ? "" : F.hits.length ? `${F.k + 1} of ${F.hits.length}` : "No matches"; }
+function goHit(k) {
+  if (!F.hits.length) return; const prev = F.hits[F.k]; F.k = (k + F.hits.length) % F.hits.length; const hit = F.hits[F.k];
+  if (prev) renderOverlay(prev.i); renderOverlay(hit.i); updFindCount();
+  const pg = S.pages[hit.i], pe = pageEls[hit.i]; const r = hitRect(pageInfo(pg), S.srcs[pg.src].text[pg.index][hit.k], hit, S.zoom); if (!r || !pe) return;
+  const v = $("#viewer"); v.scrollTo({ top: pe.wrap.offsetTop + r.t - v.clientHeight * 0.35, left: pe.wrap.offsetLeft + r.l - v.clientWidth / 2, behavior: "smooth" });
+}
+function openFind() { $("#findbar").hidden = false; $("#viewer").classList.add("finding"); const i = $("#findIn"); i.focus(); i.select(); }
+function closeFind() { $("#findbar").hidden = true; $("#viewer").classList.remove("finding"); F.q = ""; F.hits = []; F.k = -1; F.seq++; $("#findIn").value = ""; updFindCount(); pageEls.forEach((_, i) => renderOverlay(i)); }
+let findT = 0;
+$("#findIn").addEventListener("input", e => { clearTimeout(findT); findT = setTimeout(() => doFind(e.target.value), 220); });
+$("#findIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); if (F.q !== e.target.value) { clearTimeout(findT); doFind(e.target.value); } else goHit(F.k + (e.shiftKey ? -1 : 1)); } if (e.key === "Escape") { e.preventDefault(); closeFind(); } });
+$("#findNext").onclick = () => goHit(F.k + 1); $("#findPrev").onclick = () => goHit(F.k - 1); $("#findClose").onclick = closeFind;
+
+/* ---------------- more menu ---------------- */
+const moreMenu = $("#moreMenu");
+function setMenu(open) {
+  moreMenu.hidden = !open; $("#bMore").setAttribute("aria-expanded", open);
+  if (open) { const r = $("#bMore").getBoundingClientRect(); moreMenu.style.top = r.bottom + 6 + "px"; moreMenu.style.left = Math.min(r.left, innerWidth - moreMenu.offsetWidth - 12) + "px"; moreMenu.querySelector("button").focus(); }
+}
+$("#bMore").onclick = e => { e.stopPropagation(); setMenu(moreMenu.hidden); };
+document.addEventListener("pointerdown", e => { if (!moreMenu.hidden && !moreMenu.contains(e.target) && e.target.closest("#bMore") == null) setMenu(false); });
+moreMenu.addEventListener("keydown", e => {
+  const items = $$("#moreMenu button"), k = items.indexOf(document.activeElement);
+  if (e.key === "Escape") { setMenu(false); $("#bMore").focus(); }
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); items[(k + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length].focus(); }
+});
+function runTool(k) {
+  switch (k) {
+    case "find": openFind(); break;
+    case "watermark": openWatermark(); break;
+    case "pagenum": openPageNumbers(); break;
+    case "compress": openCompress(); break;
+    case "rotateall": finishEdit(); pushUndo(); S.pages.forEach(p => p.rot = (p.rot + 90) % 360); rebuild(); toast("Rotated every page a quarter turn clockwise"); break;
+    case "extract": $("#bExtract").click(); break;
+    case "split": $("#bSplit").click(); break;
+    case "merge": $("#bInsert").click(); break;
+    case "toword": setMode("p2w"); $("#p2wUseEditor").click(); break;
+  }
+}
+$$("#moreMenu [data-m]").forEach(b => b.onclick = () => { setMenu(false); runTool(b.dataset.m); });
+
+/* ---------------- all-tools home ---------------- */
+let hubAct = null;
+async function afterOpen(act) {
+  switch (act) {
+    case "edit": setTool("edittext"); break;
+    case "sign": setTool("select"); toast("Type into the form fields, use Sign for your signature and Stamp for dates and check marks."); break;
+    case "split": $("#bExtract").click(); break;
+    case "organize": if (NARROW.matches) setPagesOpen(true); toast("Drag pages in the list to reorder them. Use the buttons on a page to rotate or delete it."); break;
+    case "compress": openCompress(); break;
+    case "watermark": openWatermark(); break;
+    case "pagenum": openPageNumbers(); break;
+    case "redact": setTool("redact"); break;
+    case "ocr": setTool("edittext"); break;
+  }
+}
+$$(".tcard").forEach(b => b.onclick = () => {
+  const [kind, v] = b.dataset.go.split(":");
+  if (kind === "mode") { setMode(v); return; }
+  hubAct = v; (v === "merge" ? $("#fMerge") : $("#fOpen")).click();
+});
+$("#hOpen").onclick = () => { hubAct = null; $("#fOpen").click(); };
+$("#hSample").onclick = () => setMode("edit");
+$("#bHome").onclick = () => setMode("home");
+$("#fMerge").onchange = async e => {
+  const fs = [...e.target.files]; e.target.value = ""; hubAct = null; if (!fs.length) return;
+  setMode("edit"); const ok = await openAnyFile(fs[0]); if (!ok) return;
+  for (const f of fs.slice(1)) await openAnyFile(f, true);
+  if (fs.length < 2) toast("Add more PDFs with More → Add pages from another PDF.");
+  if (NARROW.matches) setPagesOpen(true);
+};
+const hubEl = $(".hub"); let hubDepth = 0;
+$("#mode-home").addEventListener("dragenter", e => { if ([...e.dataTransfer.types].includes("Files")) { hubDepth++; hubEl.classList.add("dragover"); } });
+$("#mode-home").addEventListener("dragleave", () => { if (--hubDepth <= 0) { hubDepth = 0; hubEl.classList.remove("dragover"); } });
+$("#mode-home").addEventListener("dragover", e => { if ([...e.dataTransfer.types].includes("Files")) e.preventDefault(); });
+$("#mode-home").addEventListener("drop", e => { hubDepth = 0; hubEl.classList.remove("dragover"); const f = e.dataTransfer.files[0]; if (f) { e.preventDefault(); setMode("edit"); openAnyFile(f); } });
 
 /* ---------------- zoom ---------------- */
 function setZoom(z, keep = true) {
@@ -1415,13 +1795,24 @@ async function buildPdf(indices) {
     page.setRotation(degrees(info.R));
     const X = x => x - ox, Y = y => y - oy;
     for (const o of pg.objs) {
+      if (o.type === "wm") {
+        if (!o.text.trim()) continue;
+        const f = await font("HelveticaBold"); const txt = san(o.text, stat); const tw = f.widthOfTextAtSize(txt, o.size); const a = o.ang * Math.PI / 180;
+        const px = o.cx - tw / 2 * Math.cos(a) + 0.36 * o.size * Math.sin(a), py = o.cy - tw / 2 * Math.sin(a) - 0.36 * o.size * Math.cos(a);
+        page.drawText(txt, { x: X(px), y: Y(py), size: o.size, font: f, color: hex2rgb(o.color), opacity: o.op, rotate: degrees(o.ang) });
+        continue;
+      }
       if (o.type === "text") {
         if (o.cover) { const b = userBox(o.cover); page.drawRectangle({ x: X(b.x), y: Y(b.y), width: b.w, height: b.h, color: rgb(1, 1, 1) }); }
         if (!o.text.trim()) continue;
         const fi = frameOf(info, o); const f = await font(fkey(o)); const v = viewRect(fi, o.r, 1); const maxW = o.nowrap ? 1e9 : Math.max(4, v.w - 2 * PAD);
         const lines = wrapText(san(o.text, stat), f, o.size, maxW);
-        lines.forEach((ln, k) => { if (!ln) return; const [ux, uy] = v2u(fi, v.l + PAD, v.t + PAD + o.size * (BASELINE[o.font] + 1.25 * k), 1);
+        lines.forEach((ln, k) => { if (!ln) return; const [ux, uy] = v2u(fi, v.l + PAD + (o.bdr ? STAMP_INSET : 0), v.t + PAD + o.size * (BASELINE[o.font] + 1.25 * k), 1);
           page.drawText(ln, { x: X(ux), y: Y(uy), size: o.size, font: f, color: hex2rgb(o.color), rotate: degrees(fi.R) }); });
+        if (o.bdr) { // word stamp: a rounded-off box around the text, in the text's own frame
+          const bw = Math.max(v.w, f.widthOfTextAtSize(san(o.text), o.size) + 2 * (PAD + STAMP_INSET)), c = [[v.l, v.t], [v.l + bw, v.t], [v.l + bw, v.t + v.h], [v.l, v.t + v.h]].map(([a, b]) => v2u(fi, a, b, 1));
+          for (let k = 0; k < 4; k++) { const [a1, b1] = c[k], [a2, b2] = c[(k + 1) % 4]; page.drawLine({ start: { x: X(a1), y: Y(b1) }, end: { x: X(a2), y: Y(b2) }, thickness: 1.6, color: hex2rgb(o.color), lineCap: LineCapStyle.Projecting }); }
+        }
       } else if (o.type === "ink") {
         const pts = o.pts; const col = hex2rgb(o.color);
         if (pts.length === 1) page.drawCircle({ x: X(pts[0][0]), y: Y(pts[0][1]), size: o.width / 2, color: col });
@@ -1443,8 +1834,8 @@ async function buildPdf(indices) {
   return out.save();
 }
 $("#bSave").onclick = () => busy("Building PDF…", async () => { const bytes = await buildPdf(); if (await saveFile(baseName(S.fileName) + (S.sample ? "" : "-edited") + ".pdf", new Blob([bytes], { type: "application/pdf" }))) setDirty(false); });
-$("#bOpen").onclick = () => $("#fOpen").click();
-$("#fOpen").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) openAnyFile(f); };
+$("#bOpen").onclick = () => { hubAct = null; $("#fOpen").click(); };
+$("#fOpen").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; const act = hubAct; hubAct = null; if (!f) return; setMode("edit"); const ok = await openAnyFile(f); if (ok && act) afterOpen(act); };
 $("#bInsert").onclick = () => $("#fInsert").click();
 $("#fInsert").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) openAnyFile(f, true); };
 $("#bUndo").onclick = undo; $("#bRedo").onclick = redo;
@@ -1457,11 +1848,11 @@ function parseRange(str, n) {
 }
 $("#bExtract").onclick = () => {
   const m = h("div", "modal"); const d = h("div", "dlg");
-  d.innerHTML = `<h2>Extract pages</h2><p style="margin:0;color:var(--muted)">Save some pages as a new PDF, including your edits. The pages stay in this document.</p><label class="field"><span>Pages (for example 1-3, 6)</span><input type="text" id="rangeIn" value="${S.cur + 1}"></label><div class="acts"><button class="btn" id="rgNo">Cancel</button><button class="btn primary" id="rgOk">Save pages</button></div>`;
+  d.innerHTML = `<h2>Extract pages</h2><p style="margin:0;color:var(--muted)">Save some pages as a new PDF, including your edits. The pages stay in this document.</p><label class="field"><span>Pages (for example 1-3, 6)</span><input type="text" id="rangeIn" value="${S.cur + 1}"></label><div class="acts"><button class="btn left" id="rgSplit">Save every page separately (.zip)</button><button class="btn" id="rgNo">Cancel</button><button class="btn primary" id="rgOk">Save pages</button></div>`;
   m.append(d); $("#modalRoot").append(m); const inp = $("#rangeIn", d); inp.focus(); inp.select();
   const go = () => { const r = parseRange(inp.value, S.pages.length); if (!r) { toast(`Enter page numbers between 1 and ${S.pages.length}`, true); return; } m.remove();
     busy("Extracting pages…", async () => saveFile(baseName(S.fileName) + "-pages-" + inp.value.replace(/[^\d,-]/g, "").replace(/,/g, "_") + ".pdf", new Blob([await buildPdf(r)], { type: "application/pdf" }))); };
-  $("#rgNo", d).onclick = () => m.remove(); $("#rgOk", d).onclick = go; inp.onkeydown = e => { if (e.key === "Enter") go(); if (e.key === "Escape") m.remove(); };
+  $("#rgNo", d).onclick = () => m.remove(); $("#rgOk", d).onclick = go; $("#rgSplit", d).onclick = () => { m.remove(); $("#bSplit").click(); }; inp.onkeydown = e => { if (e.key === "Enter") go(); if (e.key === "Escape") m.remove(); };
 };
 $("#bSplit").onclick = () => busy("Splitting pages…", async () => {
   const zip = new JSZip(); const b = baseName(S.fileName); const pad = String(S.pages.length).length;
@@ -1475,7 +1866,8 @@ document.addEventListener("keydown", e => {
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
   const mod = e.ctrlKey || e.metaKey;
   if (mod && e.key.toLowerCase() === "s") { e.preventDefault(); $("#bSave").click(); return; }
-  if (mod && e.key.toLowerCase() === "o") { e.preventDefault(); $("#fOpen").click(); return; }
+  if (mod && e.key.toLowerCase() === "o") { e.preventDefault(); hubAct = null; $("#fOpen").click(); return; }
+  if (mod && e.key.toLowerCase() === "f") { e.preventDefault(); openFind(); return; }
   if (typing) return;
   if (mod && e.key.toLowerCase() === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
   if (mod && e.key.toLowerCase() === "y") { e.preventDefault(); redo(); return; }
@@ -1484,7 +1876,7 @@ document.addEventListener("keydown", e => {
   if (mod) return;
   if (e.key === "Delete" || e.key === "Backspace") { if (S.sel) { e.preventDefault(); deleteSel(); } return; }
   if (e.key === "Escape") { if (S.tool !== "select") setTool("select"); else if (S.sel) { const p = S.sel.page; S.sel = null; renderOverlay(p); updProps(); } return; }
-  const keys = { v: "select", e: "edittext", t: "text", h: "highlight", w: "whiteout", r: "redact", b: "box", d: "draw" };
+  const keys = { v: "select", e: "edittext", t: "text", h: "highlight", w: "whiteout", r: "redact", b: "box", d: "draw", k: "stamp" };
   if (keys[e.key.toLowerCase()]) setTool(keys[e.key.toLowerCase()]);
 });
 const viewerEl = $("#viewer"); let dragDepth = 0;
@@ -1495,9 +1887,9 @@ viewerEl.addEventListener("drop", e => { dragDepth = 0; viewerEl.classList.remov
 
 /* ---------------- mode switching ---------------- */
 let currentMode = "edit";
-const MODES = ["edit", "w2p", "p2w", "i2p"];
+const MODES = ["home", "edit", "w2p", "p2w", "i2p"];
 function setMode(m) {
-  if (!MODES.includes(m)) m = "edit"; currentMode = m; finishEdit();
+  if (!MODES.includes(m)) m = "home"; currentMode = m; finishEdit(); if (m !== "edit" && !moreMenu.hidden) setMenu(false);
   $$(".modes button").forEach(b => b.setAttribute("aria-selected", b.dataset.mode === m));
   MODES.forEach(x => $("#mode-" + x).hidden = x !== m);
   if (location.hash.slice(1) !== m) history.replaceState(null, "", "#" + m);
@@ -1845,7 +2237,7 @@ async function makeSample() {
 /* ================= boot ================= */
 (async () => {
   setTool("select"); updHist(); updDockFade();
-  const m = location.hash.slice(1); setMode(MODES.includes(m) ? m : "edit");
+  const m = location.hash.slice(1); setMode(MODES.includes(m) ? m : "home");
   try { await openPdf(await makeSample(), "Sample agreement.pdf", { sample: true }); } catch (e) { console.error(e); toast("Could not start the editor: " + e.message, true); }
 })();
 window.addEventListener("resize", () => { clearTimeout(window.__rz); window.__rz = setTimeout(() => { if (currentMode === "edit") { pageEls.forEach(pe => pe.key = ""); pageEls.forEach((_, i) => { const r = pageEls[i].wrap.getBoundingClientRect(); if (r.bottom > -600 && r.top < innerHeight + 600) renderCanvas(i); }); } }, 200); });

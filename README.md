@@ -6,6 +6,13 @@ A PDF editor that runs entirely in the browser. Files are processed on your devi
 
 ## Features
 
+The site opens on an **All tools** page: pick a task (Edit, Fill & sign, Merge, Split, Organize, Compress, Watermark, Page numbers, Redact, Edit a scan, and the three converters), choose a file, and it opens ready for that task.
+
+- **Stamps** — check marks, crosses, today's date, and boxed word stamps (Approved, Paid, Draft, Confidential), in any color.
+- **Find text** — Ctrl+F (or More → Find text) highlights every match and steps through them.
+- **Watermark** — diagonal or horizontal text at a chosen size, color and opacity, on all pages or a selection; removable.
+- **Page numbers** — six positions, four formats ("Page 1 of 9", "1 / 9"…), any starting number; they stay editable.
+- **Compress** — Light keeps text selectable; Balanced and Strong save pages as images. Shows the size before and after, and won't save a file that is no smaller.
 - **Edit PDF** — edit existing text, add text, highlight, white-out, redact (content is permanently removed), shapes, freehand drawing, images and signatures; fill PDF forms; reorder, rotate, delete and insert pages; merge PDFs; extract or split pages; undo/redo.
 - **Text recognition (OCR)** — scanned PDFs and PDFs whose text was saved as shapes have no editable text; Edit text offers to recognize it on the device (tesseract.js, English), after which each line or table cell can be tapped and edited.
 - **Word to PDF** — `.docx` to PDF with selectable text (headings, bold/italic, lists, tables, images).
