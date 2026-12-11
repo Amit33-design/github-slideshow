@@ -61,14 +61,28 @@ button { cursor: pointer; }
 .tb.primary { background: var(--accent); color: var(--accent-ink); font-weight: 600; padding: 0 14px; }
 .tb.primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 88%, black); }
 .tb .lbl { font-weight: 500; }
+.tb.tool { flex-direction: column; height: 50px; min-width: 56px; gap: 3px; padding: 0 6px; }
+.tb.tool .lbl { font-size: 11.5px; font-weight: 500; line-height: 1; color: var(--muted); }
+.tb.tool[aria-pressed="true"] .lbl { color: var(--accent); font-weight: 600; }
+.tb.danger { color: var(--danger); }
+.badge { min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font: 600 11px/18px var(--f-ui); text-align: center; font-variant-numeric: tabular-nums; }
+.dirty { width: 7px; height: 7px; border-radius: 50%; background: #ffb547; box-shadow: 0 0 0 2px var(--accent); }
+.m-only { display: none !important; }
+.modes .s { display: none; }
 .zoomval { min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
-.props { display: flex; align-items: center; gap: 10px; background: var(--panel-2); border: 1px solid var(--line); border-top: 0; padding: 6px 10px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.props { display: flex; align-items: center; gap: 10px; background: var(--panel-2); border: 1px solid var(--line); border-top: 0; padding: 6px 10px; flex-wrap: wrap; font-size: 13px; color: var(--muted); min-height: 42px; box-sizing: border-box; }
+.props .ctx { font: 600 11px var(--f-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--fg); padding-right: 4px; }
+.props .ctx:empty { display: none; }
+.swatches { display: flex; gap: 6px; align-items: center; }
+.sw { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--panel); box-shadow: 0 0 0 1px var(--line); padding: 0; flex: none; }
+.sw[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
 .props label { display: flex; align-items: center; gap: 6px; }
 .props select, .props input[type=number] { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; height: 28px; padding: 0 6px; }
 .props input[type=number] { width: 58px; font-variant-numeric: tabular-nums; }
 .props input[type=color] { width: 30px; height: 28px; border: 1px solid var(--line); border-radius: 6px; padding: 2px; background: var(--panel); }
 .props .tb { height: 28px; min-width: 28px; }
-.props .hint { margin-left: auto; color: var(--muted); }
+.props .hint { color: var(--muted); }
+.props .tb.danger { margin-left: auto; }
 
 /* workspace */
 .work { flex: 1; min-height: 0; display: grid; grid-template-columns: 168px minmax(0,1fr) 250px; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 var(--r) var(--r); overflow: hidden; background: var(--panel); }
@@ -129,6 +143,17 @@ button { cursor: pointer; }
 .fw:focus { background: rgba(226,233,251,.9); outline: 2px solid #2351c9; outline-offset: 0; }
 input.fw[type=checkbox], input.fw[type=radio] { margin: 0; accent-color: #2351c9; }
 
+.welcome { position: sticky; left: 0; display: flex; gap: 12px 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 50px auto 0; width: min(760px, calc(100% - 32px)); box-sizing: border-box; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; box-shadow: 0 4px 14px rgba(16,24,40,.08); }
+.welcome .wtxt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 260px; }
+.welcome .wtxt span { color: var(--muted); font-size: 13px; }
+.pgpillw { position: sticky; left: 0; bottom: 14px; height: 0; display: flex; justify-content: flex-end; padding-right: 16px; pointer-events: none; }
+.pgpill { pointer-events: auto; transform: translateY(-100%); height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); font: 500 12.5px var(--f-ui); font-variant-numeric: tabular-nums; box-shadow: 0 4px 14px rgba(0,0,0,.14); }
+.pgpill:empty { display: none; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); white-space: nowrap; font-size: 13px; font-weight: 500; flex: none; }
+.chip .ic { width: 16px; height: 16px; }
+.chip.danger { color: var(--danger); }
+.pgacts { display: flex; gap: 6px; flex-wrap: wrap; padding: 4px 10px 10px; align-items: center; }
+.pgcur { font: 600 11px var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); flex: 0 0 100%; padding-top: 4px; font-variant-numeric: tabular-nums; }
 .floathint { position: sticky; top: 10px; z-index: 5; display: flex; justify-content: center; pointer-events: none; height: 0; }
 .floathint span { background: var(--panel); border: 1px solid var(--line); color: var(--fg); padding: 6px 12px; border-radius: 999px; font-size: 12.5px; box-shadow: 0 4px 14px rgba(0,0,0,.12); height: max-content; }
 .floathint span:empty { display: none; }
@@ -205,38 +230,73 @@ kbd { font: 11.5px var(--f-mono); background: var(--panel-2); border: 1px solid 
 @keyframes sp { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } }
 
-@media (max-width: 1500px) { #tools .tb .lbl { display: none; } }
+@media (max-width: 1240px) { .tb.tool { min-width: 46px; padding: 0 4px; } .tb.tool .lbl { font-size: 10.5px; } }
 @media (max-width: 1080px) { .work { grid-template-columns: 140px minmax(0,1fr); } .side { display: none; } }
 @media (max-width: 760px) {
-  .work { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); }
-  .thumbs { border-right: 0; border-bottom: 1px solid var(--line); }
-  .tlist { flex-direction: row; overflow-x: auto; padding: 4px 10px 8px; gap: 6px; }
-  .thumb { flex: none; width: auto; padding: 4px; gap: 2px; }
-  .thumb canvas { width: 44px !important; height: auto !important; }
-  .thumbs header { padding: 6px 10px 2px; }
-  .tlist { padding: 2px 10px 6px; }
-  .thumb .acts { display: none !important; }
-  .tb .lbl { display: none; }
-  .bar { flex-wrap: nowrap; overflow-x: auto; }
-  .thumbs header { flex-direction: row; align-items: center; justify-content: space-between; }
-  .conv { grid-template-columns: minmax(0,1fr); }
+  body { padding-left: max(8px, env(safe-area-inset-left, 0px)); padding-right: max(8px, env(safe-area-inset-right, 0px)); }
+  .d-only { display: none !important; }
+  .m-only { display: inline-flex !important; }
+  .pgacts.m-only { display: flex !important; }
+  .top { flex-wrap: nowrap; gap: 10px; padding-block: 8px; }
+  .brand .bt { display: none; }
+  .modes { flex: 1; min-width: 0; }
+  .modes button { flex: 1; justify-content: center; padding: 7px 8px; font-size: 13px; }
+  .modes .l { display: none; } .modes .s { display: inline; }
   .privacy { display: none; }
+
+  /* editor: top actions · page · properties · tool dock (thumb-reachable) */
+  #mode-edit { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto minmax(0,1fr) auto auto; grid-template-areas: "file hist" "work work" "props props" "tools tools"; padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
+  #mode-edit[hidden] { display: none !important; }
+  #mode-edit .bar { display: contents; }
+  .bar .grp { border: 1px solid var(--line); background: var(--panel); margin: 0; padding: 6px; gap: 4px; }
+  .g-file { grid-area: file; border-right: 0 !important; border-radius: 12px 0 0 0; }
+  .g-hist { grid-area: hist; border-left: 0 !important; border-radius: 0 12px 0 0; }
+  .g-zoom { display: none !important; }
+  .g-file .tb, .g-hist .tb { height: 40px; min-width: 40px; }
+  .g-hist .tb.primary { padding: 0 16px; margin-left: 4px; }
+  .g-tools { grid-area: tools; border-top: 0 !important; border-radius: 0 0 12px 12px; overflow-x: auto; scrollbar-width: none; padding: 4px 6px 6px !important; gap: 2px !important;
+    -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
+  .g-tools.atend { -webkit-mask-image: none; mask-image: none; }
+  .g-tools::-webkit-scrollbar { display: none; }
+  .tb.tool { min-width: 64px; height: 56px; }
+  .tb.tool .ic { width: 21px; height: 21px; }
+  .tb.tool .lbl { font-size: 11.5px; }
+  .viewer { grid-row: 2; grid-column: 1; }
+  .work { grid-area: work; border-radius: 0; grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); border-top: 1px solid var(--line); }
+  .thumbs { display: none; border-right: 0; border-bottom: 1px solid var(--line); }
+  .pgopen .thumbs { display: flex; }
+  .thumbs header { flex-direction: row; align-items: center; justify-content: space-between; padding: 8px 10px 2px; }
+  .thumbs header .tb { height: 32px; min-width: 32px; }
+  .tlist { flex-direction: row; overflow-x: auto; padding: 4px 10px 6px; gap: 8px; }
+  .thumb { flex: none; width: auto; padding: 4px; gap: 2px; }
+  .thumb canvas { width: 54px !important; height: auto !important; }
+  .thumb .acts { display: none !important; }
+  .props { grid-area: props; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 8px; padding: 6px 10px; border-top: 0; min-height: 50px; }
+  .props.noprops { display: none; }
+  .props .pl, .props .hint, .props .ctx { display: none; }
+  .props label, .props .tb, .props .swatches { flex: none; }
+  .props .tb.danger { order: -1; margin-left: 0; }
+  .props select, .props input[type=number] { height: 34px; }
+  .props .tb { height: 34px; min-width: 34px; }
+  .sw { width: 28px; height: 28px; }
+  .welcome { margin-top: 48px; width: calc(100% - 20px); padding: 10px 12px; }
+  .welcome .btn { width: 100%; justify-content: center; }
+  .pages { padding: 18px 12px 60px; }
+  #toast { bottom: auto; top: max(12px, env(safe-area-inset-top, 0px)); }
+  .conv { grid-template-columns: minmax(0,1fr); }
   .paper { padding: 28px 22px; }
-  .props .hint { display: none; }
-  .props { flex-wrap: nowrap; overflow-x: auto; }
-  .props label, .props .tb { flex: none; }
 }
 </style>
 </head>
 <body>
 
 <header class="top">
-  <div class="brand"><span class="mark"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></span>Folio <small>PDF Studio</small></div>
+  <div class="brand"><span class="mark"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></span><span class="bt">Folio <small>PDF Studio</small></span></div>
   <nav class="modes" role="tablist" aria-label="Tools">
-    <button role="tab" data-mode="edit" aria-selected="true">Edit PDF</button>
-    <button role="tab" data-mode="w2p" aria-selected="false">Word to PDF</button>
-    <button role="tab" data-mode="p2w" aria-selected="false">PDF to Word</button>
-    <button role="tab" data-mode="i2p" aria-selected="false">Images to PDF</button>
+    <button role="tab" data-mode="edit" aria-selected="true"><span class="l">Edit PDF</span><span class="s">Edit</span></button>
+    <button role="tab" data-mode="w2p" aria-selected="false"><span class="l">Word to PDF</span><span class="s">Word→PDF</span></button>
+    <button role="tab" data-mode="p2w" aria-selected="false"><span class="l">PDF to Word</span><span class="s">PDF→Word</span></button>
+    <button role="tab" data-mode="i2p" aria-selected="false"><span class="l">Images to PDF</span><span class="s">Images</span></button>
   </nav>
   <div class="privacy"><span class="dot"></span>Files are processed in your browser and never uploaded</div>
 </header>
@@ -244,58 +304,79 @@ kbd { font: 11.5px var(--f-mono); background: var(--panel-2); border: 1px solid 
 <!-- ============ EDITOR ============ -->
 <section class="mode" id="mode-edit">
   <div class="bar" role="toolbar" aria-label="Editor">
-    <div class="grp">
+    <div class="grp g-file">
       <button class="tb" id="bOpen" title="Open a PDF, Word or image file (Ctrl+O)"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="lbl">Open</span></button>
-      <button class="tb" id="bInsert" title="Append pages from another PDF (merge)"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v7M8.5 14.5h7"/></svg><span class="lbl">Merge</span></button>
-      <button class="tb primary" id="bSave" title="Save edited PDF (Ctrl+S)"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg><span class="lbl">Save PDF</span></button>
+      <button class="tb d-only" id="bInsert" title="Append pages from another PDF (merge)"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v7M8.5 14.5h7"/></svg><span class="lbl">Merge</span></button>
+      <button class="tb m-only" id="bPages" aria-expanded="false" title="Show pages"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3" width="11" height="14" rx="1.5"/><path d="M9 21h9.5a1.5 1.5 0 0 0 1.5-1.5V8"/></svg><span class="lbl">Pages</span><span class="badge" id="pagesBadge">1</span></button>
     </div>
-    <div class="grp">
-      <button class="tb" id="bUndo" title="Undo (Ctrl+Z)" disabled><svg class="ic" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
-      <button class="tb" id="bRedo" title="Redo (Ctrl+Y)" disabled><svg class="ic" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+    <div class="grp g-hist">
+      <button class="tb" id="bUndo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg class="ic" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+      <button class="tb" id="bRedo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled><svg class="ic" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
+      <button class="tb primary" id="bSave" title="Save edited PDF (Ctrl+S)"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg><span class="lbl">Save<span class="d-only"> PDF</span></span><span class="dirty" id="dirtyDot" hidden title="Unsaved changes"></span></button>
     </div>
-    <div class="grp" id="tools">
-      <button class="tb" data-tool="select" title="Select and move (V)"><svg class="ic" viewBox="0 0 24 24"><path d="M5 3l13 7.5-5.5 1.5L10 18z"/></svg><span class="lbl">Select</span></button>
-      <button class="tb" data-tool="edittext" title="Edit existing text (E)"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><span class="lbl">Edit text</span></button>
-      <button class="tb" data-tool="text" title="Add text (T)"><svg class="ic" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span class="lbl">Add text</span></button>
-      <button class="tb" data-tool="highlight" title="Highlight (H)"><svg class="ic" viewBox="0 0 24 24"><path d="m15 4 5 5-9 9H6v-5z"/><path d="M4 21h9"/></svg><span class="lbl">Highlight</span></button>
-      <button class="tb" data-tool="whiteout" title="White-out (W)"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="17" height="11" rx="1.5"/><path d="M7 10h6" stroke-dasharray="2 2"/></svg><span class="lbl">White-out</span></button>
-      <button class="tb" data-tool="redact" title="Redact — permanently removes content under the box (R)"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="10" rx="1" fill="currentColor"/></svg><span class="lbl">Redact</span></button>
-      <button class="tb" data-tool="box" title="Rectangle (B)"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1"/></svg><span class="lbl">Shape</span></button>
-      <button class="tb" data-tool="draw" title="Draw freehand (D)"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17c3-6 6 2 9-4s5-6 9-2"/></svg><span class="lbl">Draw</span></button>
-      <button class="tb" id="bImage" title="Insert image"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="m4 15 4-4 4 4 3-3 5 5"/><circle cx="15.5" cy="9.5" r="1"/></svg><span class="lbl">Image</span></button>
-      <button class="tb" id="bSign" title="Add signature"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17c2-3 4-9 6-9s0 8 2 8 3-5 5-5 1 3 4 3"/><path d="M3 21h18"/></svg><span class="lbl">Sign</span></button>
+    <div class="grp g-tools" id="tools" role="group" aria-label="Tools">
+      <button class="tb tool" data-tool="select" title="Select and move (V)"><svg class="ic" viewBox="0 0 24 24"><path d="M5 3l13 7.5-5.5 1.5L10 18z"/></svg><span class="lbl">Select</span></button>
+      <button class="tb tool" data-tool="edittext" title="Edit existing text (E)"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><span class="lbl">Edit text</span></button>
+      <button class="tb tool" data-tool="text" title="Add text (T)"><svg class="ic" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg><span class="lbl">Add text</span></button>
+      <button class="tb tool" id="bSign" title="Add signature"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17c2-3 4-9 6-9s0 8 2 8 3-5 5-5 1 3 4 3"/><path d="M3 21h18"/></svg><span class="lbl">Sign</span></button>
+      <button class="tb tool" data-tool="draw" title="Draw freehand (D)"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17c3-6 6 2 9-4s5-6 9-2"/></svg><span class="lbl">Draw</span></button>
+      <button class="tb tool" data-tool="highlight" title="Highlight (H)"><svg class="ic" viewBox="0 0 24 24"><path d="m15 4 5 5-9 9H6v-5z"/><path d="M4 21h9"/></svg><span class="lbl">Highlight</span></button>
+      <button class="tb tool" data-tool="whiteout" title="White-out — cover content with white (W)"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="17" height="11" rx="1.5"/><path d="M7 10h6" stroke-dasharray="2 2"/></svg><span class="lbl">White-out</span></button>
+      <button class="tb tool" data-tool="redact" title="Redact — permanently removes content under the box (R)"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="10" rx="1" fill="currentColor"/></svg><span class="lbl">Redact</span></button>
+      <button class="tb tool" id="bImage" title="Insert image"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="m4 15 4-4 4 4 3-3 5 5"/><circle cx="15.5" cy="9.5" r="1"/></svg><span class="lbl">Image</span></button>
+      <button class="tb tool" data-tool="box" title="Rectangle (B)"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1"/></svg><span class="lbl">Shape</span></button>
     </div>
-    <div class="grp">
-      <button class="tb" id="bZoomOut" title="Zoom out (Ctrl+-)"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <div class="grp g-zoom">
+      <button class="tb" id="bZoomOut" title="Zoom out (Ctrl+-)" aria-label="Zoom out"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
       <span class="zoomval" id="zoomVal">100%</span>
-      <button class="tb" id="bZoomIn" title="Zoom in (Ctrl+=)"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-      <button class="tb" id="bFit" title="Fit width"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="tb" id="bZoomIn" title="Zoom in (Ctrl+=)" aria-label="Zoom in"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button class="tb" id="bFit" title="Fit width" aria-label="Fit width"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     </div>
   </div>
   <div class="props" id="props">
-    <label>Font <select id="pFont"><option value="Helvetica">Helvetica</option><option value="Times">Times</option><option value="Courier">Courier</option></select></label>
-    <label>Size <input type="number" id="pSize" min="4" max="144" step="0.5" value="14"></label>
-    <button class="tb" id="pBold" aria-pressed="false" title="Bold"><b>B</b></button>
-    <button class="tb" id="pItalic" aria-pressed="false" title="Italic"><i style="font-family:Georgia,serif">I</i></button>
-    <label>Color <input type="color" id="pColor" value="#111111"></label>
-    <label>Stroke <input type="number" id="pStroke" min="0.5" max="20" step="0.5" value="2"></label>
-    <button class="tb" id="pDelete" title="Delete selected (Del)" disabled><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span class="lbl">Delete</span></button>
+    <span class="ctx" id="ctxLabel"></span>
+    <label class="pp p-text"><span class="pl">Font</span><select id="pFont" aria-label="Font"><option value="Helvetica">Helvetica</option><option value="Times">Times</option><option value="Courier">Courier</option></select></label>
+    <label class="pp p-text"><span class="pl">Size</span><input type="number" id="pSize" aria-label="Font size" min="4" max="144" step="0.5" value="14"></label>
+    <button class="tb pp p-text" id="pBold" aria-pressed="false" title="Bold" aria-label="Bold"><b>B</b></button>
+    <button class="tb pp p-text" id="pItalic" aria-pressed="false" title="Italic" aria-label="Italic"><i style="font-family:Georgia,serif">I</i></button>
+    <span class="pp p-color swatches" id="swatches" role="group" aria-label="Color"></span>
+    <label class="pp p-color custom" title="Custom color"><span class="pl">Custom</span><input type="color" id="pColor" aria-label="Custom color" value="#111111"></label>
+    <label class="pp p-stroke"><span class="pl">Line</span><input type="number" id="pStroke" aria-label="Line width" min="0.5" max="20" step="0.5" value="2"></label>
+    <button class="tb danger" id="pDelete" title="Delete selected (Del)" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span class="lbl">Delete</span></button>
     <span class="hint" id="hint"></span>
   </div>
   <div class="work">
-    <aside class="thumbs" aria-label="Pages">
+    <aside class="thumbs" id="thumbs" aria-label="Pages">
       <header><span>Pages <span id="pageCount"></span></span>
-        <span class="row" style="gap:2px">
-          <button class="tb" id="bBlank" title="Insert blank page after current"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M13 11v6M10 14h6"/></svg></button>
-          <button class="tb" id="bExtract" title="Extract pages to a new PDF"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7v18h10V8z"/><path d="M12 10v7m0 0-3-3m3 3 3-3"/></svg></button>
-          <button class="tb" id="bSplit" title="Split every page into its own PDF (.zip)"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8.3 8.6 20 18.5M8.3 15.4 20 5.5"/></svg></button>
+        <span class="row d-only" style="gap:2px">
+          <button class="tb" id="bBlank" title="Insert blank page after current" aria-label="Insert blank page"><svg class="ic" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M13 11v6M10 14h6"/></svg></button>
+          <button class="tb" id="bExtract" title="Extract pages to a new PDF" aria-label="Extract pages"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7v18h10V8z"/><path d="M12 10v7m0 0-3-3m3 3 3-3"/></svg></button>
+          <button class="tb" id="bSplit" title="Split every page into its own PDF (.zip)" aria-label="Split into pages"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8.3 8.6 20 18.5M8.3 15.4 20 5.5"/></svg></button>
         </span>
+        <button class="tb m-only" id="bPagesClose" aria-label="Close pages"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </header>
       <div class="tlist" id="tlist"></div>
+      <div class="pgacts m-only" id="pgacts">
+        <span class="pgcur" id="pgCur"></span>
+        <button class="chip" data-pa="rot"><svg class="ic" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Rotate</button>
+        <button class="chip" data-pa="left"><svg class="ic" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Move</button>
+        <button class="chip" data-pa="right">Move<svg class="ic" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+        <button class="chip danger" data-pa="del"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete</button>
+        <span class="pgcur">Document</span>
+        <button class="chip" data-pa="blank"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Blank page</button>
+        <button class="chip" data-pa="merge"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v7M8.5 14.5h7"/></svg>Add PDF</button>
+        <button class="chip" data-pa="extract"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3H7v18h10V8z"/><path d="M12 10v7m0 0-3-3m3 3 3-3"/></svg>Extract</button>
+        <button class="chip" data-pa="split"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8.3 8.6 20 18.5M8.3 15.4 20 5.5"/></svg>Split</button>
+      </div>
     </aside>
     <main class="viewer" id="viewer" tabindex="-1">
       <div class="floathint"><span id="floathint"></span></div>
+      <div class="welcome" id="welcome" hidden>
+        <div class="wtxt"><strong>This is a sample document.</strong><span>Open your own PDF, Word file or photo to start editing. Nothing is uploaded.</span></div>
+        <button class="btn primary" id="wOpen"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Open a file</button>
+      </div>
       <div class="pages" id="pages"></div>
+      <div class="pgpillw"><button class="pgpill" id="pgPill" type="button" title="Pages"></button></div>
       <div class="dropmask">Drop a PDF, Word document or image to open it</div>
     </main>
     <aside class="side">
@@ -428,7 +509,7 @@ let DL = null;
 async function saveFile(name, data) {
   const blob = data instanceof Blob ? data : new Blob([data]);
   if (DL) {
-    try { await DL.save({ filename: name, data: blob }); toast("Saved " + name); return; }
+    try { await DL.save({ filename: name, data: blob }); toast("Saved " + name); return true; }
     catch (e) {
       if (e && e.code === "declined") { toast("Save cancelled"); return; }
       if (e && e.code === "rate_limited") { toast("Another save is waiting for confirmation. Try again in a moment.", true); return; }
@@ -437,7 +518,7 @@ async function saveFile(name, data) {
     }
   }
   const a = h("a", "", { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 8000); toast("Saved " + name);
+  setTimeout(() => URL.revokeObjectURL(a.href), 8000); toast("Saved " + name); return true;
 }
 const baseName = n => (n || "document").replace(/\.[^.]+$/, "");
 const fmtBytes = n => n < 1024 ? n + " B" : n < 1048576 ? (n / 1024).toFixed(1) + " KB" : (n / 1048576).toFixed(1) + " MB";
@@ -471,7 +552,8 @@ const S = {
   widgets: [], formValues: {},
   zoom: 1, tool: "select", sel: null, editing: null, pending: null,
   undo: [], redo: [], fileName: "", sample: false, cur: 0,
-  props: { font: "Helvetica", size: 14, bold: false, italic: false, color: "#111111", stroke: 2 },
+  props: { font: "Helvetica", size: 14, bold: false, italic: false, color: "#111111", hl: "#ffd400", stroke: 2 },
+  dirty: false,
 };
 let pageEls = [];
 const FKEYS = { Helvetica: ["Helvetica", "HelveticaBold", "HelveticaOblique", "HelveticaBoldOblique"], Times: ["TimesRoman", "TimesRomanBold", "TimesRomanItalic", "TimesRomanBoldItalic"], Courier: ["Courier", "CourierBold", "CourierOblique", "CourierBoldOblique"] };
@@ -527,8 +609,9 @@ const userBox = r => ({ x: Math.min(r.x1, r.x2), y: Math.min(r.y1, r.y2), w: Mat
 
 /* ---------------- history ---------------- */
 const snap = () => JSON.stringify({ pages: S.pages, form: S.formValues });
-function pushUndo() { S.undo.push(snap()); if (S.undo.length > 100) S.undo.shift(); S.redo = []; updHist(); }
-function restore(js) { const d = JSON.parse(js); S.pages = d.pages; S.formValues = d.form; S.sel = null; S.editing = null; rebuild(); }
+function setDirty(v) { S.dirty = v; $("#dirtyDot").hidden = !v; }
+function pushUndo() { setDirty(true); S.undo.push(snap()); if (S.undo.length > 100) S.undo.shift(); S.redo = []; updHist(); }
+function restore(js) { const d = JSON.parse(js); S.pages = d.pages; S.formValues = d.form; S.sel = null; S.editing = null; rebuild(); updProps(); }
 function undo() { if (!S.undo.length) return; finishEdit(); S.redo.push(snap()); restore(S.undo.pop()); updHist(); }
 function redo() { if (!S.redo.length) return; finishEdit(); S.undo.push(snap()); restore(S.redo.pop()); updHist(); }
 function updHist() { $("#bUndo").disabled = !S.undo.length; $("#bRedo").disabled = !S.redo.length; }
@@ -571,7 +654,7 @@ async function openPdf(bytes, name, opts = {}) {
     return true;
   }
   S.srcs = [src]; S.pages = src.pages.map((_, i) => ({ uid: uid(), src: 0, index: i, rot: 0, blank: null, objs: [] }));
-  S.images = {}; S.widgets = []; S.formValues = {}; S.undo = []; S.redo = []; S.sel = null; S.fileName = name; S.sample = !!opts.sample; S.cur = 0;
+  S.images = {}; S.widgets = []; S.formValues = {}; S.undo = []; S.redo = []; S.sel = null; S.fileName = name; S.sample = !!opts.sample; S.cur = 0; setDirty(false);
   if (src.lib) readForm(src.lib);
   src.lib = null;
   updHist(); setTool("select"); fitWidth(true); rebuild();
@@ -603,6 +686,7 @@ function readForm(lib) {
   }
 }
 async function openAnyFile(file, append) {
+  if (!append && S.dirty && !S.sample && !confirm(`Open ${file.name}? Your unsaved edits to ${S.fileName} will be lost.`)) return;
   const n = file.name.toLowerCase();
   if (append) { if (!/\.pdf$/.test(n) && file.type !== "application/pdf") { toast("Merge accepts PDF files", true); return; } return busy("Reading " + file.name, async () => openPdf(await readBuf(file), file.name, { append: true })); }
   if (/\.pdf$/.test(n) || file.type === "application/pdf") return busy("Opening " + file.name, async () => openPdf(await readBuf(file), file.name));
@@ -934,7 +1018,7 @@ window.addEventListener("pointerup", () => {
     const r = d.el.getBoundingClientRect(); d.el.remove(); if (r.width < 4 || r.height < 4) return;
     const l = parseFloat(d.el.style.left), t = parseFloat(d.el.style.top);
     pushUndo(); const o = { id: uid(), type: S.tool, r: rectFromView(info, l, t, r.width, r.height, s) };
-    if (S.tool === "highlight") o.color = S.props.color.toLowerCase() === "#111111" ? "#ffd400" : S.props.color;
+    if (S.tool === "highlight") o.color = S.props.hl;
     if (S.tool === "box") { o.color = S.props.color; o.width = S.props.stroke; }
     pg.objs.push(o); renderOverlay(d.i);
   } else if (d.kind === "ink") {
@@ -1007,30 +1091,54 @@ function zoomAround(z, cx, cy) {
 function setTool(t) {
   finishEdit(); if (t !== "place") S.pending = null; S.tool = t;
   $$("#tools [data-tool]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tool === t));
+  const tb = $(`#tools [data-tool="${t}"]`), dock = $("#tools"); // keep the active tool fully visible in the phone dock
+  if (tb && dock.scrollWidth > dock.clientWidth) { if (tb.offsetLeft < dock.scrollLeft) dock.scrollLeft = tb.offsetLeft - 8; else if (tb.offsetLeft + tb.offsetWidth > dock.scrollLeft + dock.clientWidth - 24) dock.scrollLeft = tb.offsetLeft + tb.offsetWidth - dock.clientWidth + 48; }
   if (t !== "select" && S.sel) { const p = S.sel.page; S.sel = null; renderOverlay(p); }
   pageEls.forEach((_, i) => renderOverlay(i));
-  $("#toolNote").textContent = TOOL_NOTES[t] || ""; $("#floathint").textContent = HINTS[t] || ""; $("#hint").textContent = "";
+  $("#toolNote").textContent = TOOL_NOTES[t] || ""; $("#floathint").textContent = HINTS[t] || "";
   updProps();
 }
 function selObj() { return S.sel ? findObj(S.sel.page, S.sel.id) : null; }
+const INK = ["#111111", "#2351c9", "#c62828", "#1b7f3b", "#e65100"];
+const HL = ["#ffd400", "#7be07b", "#ff9ec7", "#7cc4ff", "#ffad5c"];
+const CTX_NAME = { select: "Select", edittext: "Edit text", text: "Add text", highlight: "Highlight", whiteout: "White-out", redact: "Redact", box: "Shape", draw: "Draw", place: "Place" };
+const OBJ_NAME = { text: "Text", box: "Shape", ink: "Drawing", highlight: "Highlight", image: "Image", whiteout: "White-out", redact: "Redaction" };
+// Which controls make sense right now: the selected item's, otherwise the active tool's.
+function propCtx() {
+  const o = selObj(); const k = o ? o.type : S.tool;
+  const text = k === "text" || k === "edittext", hl = k === "highlight", line = k === "box" || k === "draw" || k === "ink";
+  return { o, text, hl, line, color: text || hl || line };
+}
 function updProps() {
-  const o = selObj(); $("#pDelete").disabled = !o;
+  const c = propCtx(), o = c.o, p = S.props;
+  $$("#props .p-text").forEach(e => e.hidden = !c.text);
+  $$("#props .p-color").forEach(e => e.hidden = !c.color);
+  $$("#props .p-stroke").forEach(e => e.hidden = !c.line);
+  $("#pDelete").hidden = !o;
+  $("#ctxLabel").textContent = o ? "Selected " + (OBJ_NAME[o.type] || "item").toLowerCase() : (c.color ? CTX_NAME[S.tool] : "");
+  $("#hint").textContent = o || c.color ? "" : (HINTS[S.tool] || "Pick a tool to start editing, or click something you added to move it.");
+  $("#props").classList.toggle("noprops", !o && !c.color);
   const src = o && (o.type === "text" || o.type === "box" || o.type === "ink" || o.type === "highlight") ? o : null;
-  const p = S.props;
   $("#pFont").value = src && src.font || p.font; $("#pSize").value = src && src.size || p.size;
   $("#pBold").setAttribute("aria-pressed", !!(src && src.type === "text" ? src.bold : p.bold));
   $("#pItalic").setAttribute("aria-pressed", !!(src && src.type === "text" ? src.italic : p.italic));
-  $("#pColor").value = src && src.color || p.color; $("#pStroke").value = src && src.width || p.stroke;
+  const cur = (src && src.color || (c.hl ? p.hl : p.color)).toLowerCase();
+  $("#pColor").value = cur; $("#pStroke").value = src && src.width || p.stroke;
+  const sw = $("#swatches"); sw.replaceChildren();
+  for (const col of c.hl ? HL : INK) {
+    const b = h("button", "sw", { type: "button", title: col }); b.setAttribute("aria-label", "Color " + col); b.style.background = col; b.setAttribute("aria-pressed", col === cur);
+    b.onclick = () => { applyProp("color", col); updProps(); }; sw.append(b);
+  }
 }
 function applyProp(k, v) {
-  S.props[k] = v; const o = selObj(); if (!o) return;
+  if (k === "color" && propCtx().hl) S.props.hl = v; else S.props[k] = v; const o = selObj(); if (!o) return;
   const map = { font: "font", size: "size", bold: "bold", italic: "italic", color: "color", stroke: "width" };
   const field = map[k]; const ok = o.type === "text" ? ["font", "size", "bold", "italic", "color"].includes(k) : (o.type === "box" || o.type === "ink") ? ["color", "stroke"].includes(k) : o.type === "highlight" ? k === "color" : false;
   if (!ok) return; pushUndo(); o[field] = v; renderOverlay(S.sel.page); if (o.type === "text") syncTextHeights(S.sel.page);
 }
 $("#pFont").onchange = e => applyProp("font", e.target.value);
 $("#pSize").onchange = e => applyProp("size", clamp(+e.target.value || 12, 4, 144));
-$("#pColor").onchange = e => applyProp("color", e.target.value);
+$("#pColor").onchange = e => { applyProp("color", e.target.value); updProps(); };
 $("#pStroke").onchange = e => applyProp("stroke", clamp(+e.target.value || 2, 0.5, 20));
 $("#pBold").onclick = () => { const v = $("#pBold").getAttribute("aria-pressed") !== "true"; $("#pBold").setAttribute("aria-pressed", v); applyProp("bold", v); };
 $("#pItalic").onclick = () => { const v = $("#pItalic").getAttribute("aria-pressed") !== "true"; $("#pItalic").setAttribute("aria-pressed", v); applyProp("italic", v); };
@@ -1116,10 +1224,23 @@ function buildThumbs() {
       cv.width = src.width; cv.height = src.height; cv.getContext("2d").drawImage(src, 0, 0);
     });
   });
-  $("#pageCount").textContent = `(${S.pages.length})`;
+  $("#pageCount").textContent = `(${S.pages.length})`; markCurThumb();
 }
 function scrollToPage(i) { const pe = pageEls[i]; if (pe) $("#viewer").scrollTo({ top: pe.wrap.offsetTop - 16, behavior: "smooth" }); S.cur = i; markCurThumb(); }
-function markCurThumb() { $$("#tlist .thumb").forEach((t, k) => t.classList.toggle("cur", k === S.cur)); }
+function markCurThumb() {
+  const list = $("#tlist");
+  $$("#tlist .thumb").forEach((t, k) => {
+    t.classList.toggle("cur", k === S.cur);
+    if (k === S.cur) { // keep the current page's thumbnail in view without scrolling anything else
+      if (t.offsetLeft < list.scrollLeft || t.offsetLeft + t.offsetWidth > list.scrollLeft + list.clientWidth) list.scrollLeft = t.offsetLeft - 10;
+      if (t.offsetTop < list.scrollTop || t.offsetTop + t.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = t.offsetTop - 10;
+    }
+  });
+  const n = S.pages.length;
+  $("#pgPill").textContent = n > 1 ? `${S.cur + 1} / ${n}` : "";
+  $("#pgCur").textContent = n ? `Page ${S.cur + 1} of ${n}` : "";
+  $("#pagesBadge").textContent = n;
+}
 function rotatePage(i, d) { finishEdit(); pushUndo(); S.pages[i].rot = (S.pages[i].rot + d) % 360; rebuild(); }
 function movePage(a, b) { if (b < 0 || b >= S.pages.length) return; finishEdit(); pushUndo(); const [pg] = S.pages.splice(a, 1); S.pages.splice(b, 0, pg); S.cur = b; S.sel = null; rebuild(); }
 function deletePage(i) { if (S.pages.length <= 1) { toast("A PDF needs at least one page", true); return; } finishEdit(); pushUndo(); S.pages.splice(i, 1); S.sel = null; S.cur = Math.min(S.cur, S.pages.length - 1); rebuild(); }
@@ -1133,6 +1254,30 @@ $("#viewer").addEventListener("scroll", () => {
   pageEls.forEach((pe, i) => { if (pe.wrap.offsetTop <= mid) best = i; });
   if (best !== S.cur) { S.cur = best; markCurThumb(); updInfo(); }
 }, { passive: true });
+
+const NARROW = matchMedia("(max-width: 760px)");
+function setPagesOpen(v) { document.body.classList.toggle("pgopen", v); $("#bPages").setAttribute("aria-expanded", v); if (v) markCurThumb(); }
+$("#bPages").onclick = () => setPagesOpen(!document.body.classList.contains("pgopen"));
+$("#bPagesClose").onclick = () => setPagesOpen(false);
+$("#pgPill").onclick = () => { if (NARROW.matches) setPagesOpen(true); };
+$$("#pgacts [data-pa]").forEach(b => b.onclick = () => {
+  const i = S.cur;
+  switch (b.dataset.pa) {
+    case "rot": rotatePage(i, 90); scrollToPage(i); break;
+    case "left": if (i > 0) { movePage(i, i - 1); scrollToPage(i - 1); } break;
+    case "right": if (i < S.pages.length - 1) { movePage(i, i + 1); scrollToPage(i + 1); } break;
+    case "del": if (S.pages.length > 1) { deletePage(i); toast(`Deleted page ${i + 1}. Tap Undo to bring it back.`); } else deletePage(i); break;
+    case "blank": $("#bBlank").click(); break;
+    case "merge": $("#bInsert").click(); break;
+    case "extract": $("#bExtract").click(); break;
+    case "split": $("#bSplit").click(); break;
+  }
+});
+const toolsEl = $("#tools");
+const updDockFade = () => toolsEl.classList.toggle("atend", toolsEl.scrollLeft + toolsEl.clientWidth >= toolsEl.scrollWidth - 4);
+toolsEl.addEventListener("scroll", updDockFade, { passive: true }); window.addEventListener("resize", updDockFade);
+$("#wOpen").onclick = () => $("#fOpen").click();
+window.addEventListener("beforeunload", e => { if (S.dirty && !S.sample) { e.preventDefault(); e.returnValue = ""; } });
 
 /* ---------------- zoom ---------------- */
 function setZoom(z, keep = true) {
@@ -1188,7 +1333,7 @@ function updInfo() {
   add("File", S.fileName || "—"); add("Pages", String(S.pages.length));
   const pg = S.pages[S.cur]; if (pg) { const sz = viewSize(pageInfo(pg), 1); add("Page size", `${(sz.w / 72).toFixed(2)} × ${(sz.h / 72).toFixed(2)} in`); }
   const edits = S.pages.reduce((a, p) => a + p.objs.length, 0); add("Your edits", String(edits));
-  $("#samplePill").hidden = !S.sample;
+  $("#samplePill").hidden = !S.sample; $("#welcome").hidden = !S.sample; markCurThumb();
   const nf = new Set(S.widgets.map(w => w.name)).size;
   $("#formSec").hidden = !nf; $("#formNote").textContent = `${nf} fillable field${nf === 1 ? "" : "s"}. Type straight into the highlighted boxes on the page; values are written into the form when you save.`;
   const enc = S.srcs.some(s => s.encrypted);
@@ -1297,7 +1442,7 @@ async function buildPdf(indices) {
   if (stat.n) toast(`${stat.n} character${stat.n > 1 ? "s" : ""} outside the standard PDF fonts were replaced with “?”`);
   return out.save();
 }
-$("#bSave").onclick = () => busy("Building PDF…", async () => { const bytes = await buildPdf(); await saveFile(baseName(S.fileName) + (S.sample ? "" : "-edited") + ".pdf", new Blob([bytes], { type: "application/pdf" })); });
+$("#bSave").onclick = () => busy("Building PDF…", async () => { const bytes = await buildPdf(); if (await saveFile(baseName(S.fileName) + (S.sample ? "" : "-edited") + ".pdf", new Blob([bytes], { type: "application/pdf" }))) setDirty(false); });
 $("#bOpen").onclick = () => $("#fOpen").click();
 $("#fOpen").onchange = e => { const f = e.target.files[0]; e.target.value = ""; if (f) openAnyFile(f); };
 $("#bInsert").onclick = () => $("#fInsert").click();
@@ -1699,7 +1844,7 @@ async function makeSample() {
 
 /* ================= boot ================= */
 (async () => {
-  setTool("select"); updHist();
+  setTool("select"); updHist(); updDockFade();
   const m = location.hash.slice(1); setMode(MODES.includes(m) ? m : "edit");
   try { await openPdf(await makeSample(), "Sample agreement.pdf", { sample: true }); } catch (e) { console.error(e); toast("Could not start the editor: " + e.message, true); }
 })();

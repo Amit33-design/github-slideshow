@@ -16,6 +16,8 @@ A PDF editor that runs entirely in the browser. Files are processed on your devi
 
 Works on phones and tablets: pinch with two fingers to zoom, swipe with one finger to scroll, tap a line in Edit text mode to retype it, and tap selected text again to edit it. On a computer, Ctrl (or Cmd) + scroll zooms.
 
+On a phone the tools sit in a labelled dock at the bottom of the screen, within reach of your thumb. Font, size and color controls appear just above it only when the current tool or selected item uses them, with one-tap color swatches. The **Pages** button opens a panel to rotate, reorder, delete, add, merge, extract and split pages. A dot on **Save** marks unsaved edits, and the browser asks before you leave with unsaved work.
+
 ## How it works
 
 A single static `index.html`. Libraries load from cdnjs: pdf.js 3.11.174 (rendering), pdf-lib 1.17.1 (writing PDFs), mammoth 1.6.0 (reading .docx) and JSZip 3.10.1 (writing .docx).
