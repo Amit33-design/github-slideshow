@@ -229,6 +229,13 @@ kbd { font: 11.5px var(--f-mono); background: var(--panel-2); border: 1px solid 
 .sigtabs { display: flex; gap: 4px; }
 .sigtabs button { border: 1px solid var(--line); background: var(--panel-2); border-radius: 7px; padding: 5px 12px; }
 .sigtabs button[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.sigsaved { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.sigsaved .lab { width: 100%; font-size: 12.5px; color: var(--muted); }
+.sigtile { position: relative; width: 132px; height: 56px; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 4px; box-sizing: border-box; cursor: pointer; display: grid; place-items: center; }
+.sigtile:hover, .sigtile:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.sigtile img { max-width: 100%; max-height: 100%; }
+.sigtile .x { position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font-size: 13px; line-height: 1; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.sigtile .x:hover { color: #c0392b; border-color: #c0392b; }
 .sigpad { width: 100%; height: 180px; background: #fff; border: 1px solid var(--line); border-radius: 8px; touch-action: none; cursor: crosshair; display: block; }
 .dlg .acts { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 #toast { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 60; display: flex; flex-direction: column; gap: 6px; align-items: center; pointer-events: none; }
@@ -755,7 +762,11 @@ const userBox = r => ({ x: Math.min(r.x1, r.x2), y: Math.min(r.y1, r.y2), w: Mat
 const snap = () => JSON.stringify({ pages: S.pages, form: S.formValues });
 function setDirty(v) { S.dirty = v; $("#dirtyDot").hidden = !v; }
 function pushUndo() { setDirty(true); S.undo.push(snap()); if (S.undo.length > 100) S.undo.shift(); S.redo = []; updHist(); }
-function restore(js) { const d = JSON.parse(js); S.pages = d.pages; S.formValues = d.form; S.sel = null; S.editing = null; rebuild(); updProps(); }
+function restore(js) {
+  const d = JSON.parse(js); const keep = S.sel; S.pages = d.pages; S.formValues = d.form; S.editing = null;
+  S.sel = keep && S.pages[keep.page] && S.pages[keep.page].objs.some(o => o.id === keep.id) ? keep : null;
+  rebuild(); updProps();
+}
 function undo() { if (!S.undo.length) return; finishEdit(); S.redo.push(snap()); restore(S.undo.pop()); updHist(); }
 function redo() { if (!S.redo.length) return; finishEdit(); S.undo.push(snap()); restore(S.redo.pop()); updHist(); }
 function updHist() { $("#bUndo").disabled = !S.undo.length; $("#bRedo").disabled = !S.redo.length; }
@@ -1338,15 +1349,29 @@ $("#bSign").onclick = openSignature;
 function openSignature() {
   const m = h("div", "modal"); const d = h("div", "dlg");
   d.innerHTML = `<h2>Add your signature</h2>
+    <div class="sigsaved" id="sigSaved" hidden></div>
     <div class="sigtabs" role="tablist"><button role="tab" data-t="draw" aria-selected="true">Draw</button><button role="tab" data-t="type" aria-selected="false">Type</button></div>
     <canvas class="sigpad" id="sigPad" aria-label="Signature pad"></canvas>
     <div id="sigType" hidden><input type="text" id="sigName" placeholder="Your full name" style="width:100%;box-sizing:border-box"></div>
-    <div class="row" style="align-items:center;justify-content:space-between"><label class="check" style="align-items:center">Ink <input type="color" id="sigColor" value="#1b2a6b"></label><button class="btn" id="sigClear">Clear</button></div>
+    <div class="row" style="align-items:center;justify-content:space-between"><label class="check" style="align-items:center">Ink <input type="color" id="sigColor" value="#1b2a6b"></label><label class="check" style="align-items:center"><input type="checkbox" id="sigKeep" checked> Save for next time</label><button class="btn" id="sigClear">Clear</button></div>
     <div class="acts"><button class="btn" id="sigCancel">Cancel</button><button class="btn primary" id="sigOk">Place signature</button></div>`;
   m.append(d); $("#modalRoot").append(m);
   const cv = $("#sigPad", d); const r = cv.getBoundingClientRect(); const k = 2; cv.width = r.width * k; cv.height = r.height * k;
   const c = cv.getContext("2d"); c.lineCap = "round"; c.lineJoin = "round"; let mode = "draw", drawing = false, last = null, inked = false;
   const col = () => $("#sigColor", d).value;
+  const place = async url => { m.remove(); const id = await addImageAsset(url); S.pending = { img: id, width: 150 }; setTool("place"); };
+  const drawSaved = () => {
+    const box = $("#sigSaved", d); const list = loadSigs(); box.hidden = !list.length; box.replaceChildren();
+    if (!list.length) return; box.append(h("span", "lab", { textContent: "Your saved signatures — tap one to place it" }));
+    list.forEach((url, i) => {
+      const t = h("button", "sigtile", { type: "button", title: "Place this signature" }); t.setAttribute("aria-label", `Place saved signature ${i + 1}`);
+      const im = h("img", "", { src: url, alt: "" }); const x = h("span", "x", { textContent: "×", title: "Forget this signature" });
+      x.setAttribute("role", "button"); x.setAttribute("aria-label", `Forget saved signature ${i + 1}`);
+      x.onclick = ev => { ev.stopPropagation(); const l = loadSigs(); l.splice(i, 1); storeSigs(l); drawSaved(); };
+      t.append(im, x); t.onclick = () => place(url); box.append(t);
+    });
+  };
+  drawSaved();
   const renderTyped = () => { c.clearRect(0, 0, cv.width, cv.height); const t = $("#sigName", d).value.trim(); if (!t) return; c.fillStyle = col(); let size = 120; c.font = `600 ${size}px Caveat, "Segoe Script", "Brush Script MT", cursive`; while (c.measureText(t).width > cv.width - 40 && size > 30) { size -= 6; c.font = `600 ${size}px Caveat, "Segoe Script", "Brush Script MT", cursive`; } c.textBaseline = "middle"; c.fillText(t, 20, cv.height / 2); };
   cv.onpointerdown = e => { if (mode !== "draw") return; drawing = true; cv.setPointerCapture(e.pointerId); const b = cv.getBoundingClientRect(); last = [(e.clientX - b.left) * k, (e.clientY - b.top) * k]; c.beginPath(); c.arc(last[0], last[1], 2.2, 0, 7); c.fillStyle = col(); c.fill(); inked = true; };
   cv.onpointermove = e => { if (!drawing) return; const b = cv.getBoundingClientRect(); const p = [(e.clientX - b.left) * k, (e.clientY - b.top) * k]; c.strokeStyle = col(); c.lineWidth = 4.5; c.beginPath(); c.moveTo(last[0], last[1]); c.lineTo(p[0], p[1]); c.stroke(); last = p; };
@@ -1358,9 +1383,14 @@ function openSignature() {
   $("#sigOk", d).onclick = async () => {
     if (mode === "type") { if (document.fonts) await document.fonts.load('600 60px Caveat').catch(() => {}); renderTyped(); }
     const trimmed = trimCanvas(cv); if (!trimmed || (mode === "draw" && !inked)) { toast("Draw or type a signature first", true); return; }
-    m.remove(); const id = await addImageAsset(trimmed.toDataURL("image/png")); S.pending = { img: id, width: 150 }; setTool("place");
+    const url = trimmed.toDataURL("image/png");
+    if ($("#sigKeep", d).checked) { const l = loadSigs().filter(u => u !== url); l.unshift(url); storeSigs(l.slice(0, 4)); }
+    place(url);
   };
 }
+const SIG_KEY = "folio-signatures";
+function loadSigs() { try { const v = JSON.parse(localStorage.getItem(SIG_KEY) || "[]"); return Array.isArray(v) ? v.filter(u => typeof u === "string" && u.startsWith("data:image/png")) : []; } catch (e) { return []; } }
+function storeSigs(l) { try { localStorage.setItem(SIG_KEY, JSON.stringify(l)); } catch (e) { toast("Couldn't save the signature on this device", true); } }
 function trimCanvas(cv) {
   const c = cv.getContext("2d"); const { data, width, height } = c.getImageData(0, 0, cv.width, cv.height);
   let x1 = width, y1 = height, x2 = -1, y2 = -1;
@@ -1480,6 +1510,40 @@ function placeStamp(i, x, y) {
 }
 
 /* ---------------- dialogs ---------------- */
+(() => {
+  const root = $("#modalRoot"); const returnTo = [];
+  const focusables = m => [...m.querySelectorAll('button:not([disabled]), [href], input:not([disabled]):not([type=hidden]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(e => !e.closest("[hidden]") && e.offsetParent !== null);
+  new MutationObserver(recs => {
+    for (const r of recs) {
+      r.addedNodes.forEach(m => {
+        if (!(m instanceof HTMLElement) || !m.classList.contains("modal")) return;
+        returnTo.push(document.activeElement);
+        const dlg = m.querySelector(".dlg") || m; dlg.setAttribute("role", "dialog"); dlg.setAttribute("aria-modal", "true");
+        const hd = dlg.querySelector("h2"); if (hd) { hd.id = hd.id || "dlgh" + Math.random().toString(36).slice(2, 8); dlg.setAttribute("aria-labelledby", hd.id); }
+        requestAnimationFrame(() => { if (!m.isConnected || m.contains(document.activeElement)) return; const f = focusables(m); const first = f.find(e => /INPUT|SELECT|TEXTAREA/.test(e.tagName)) || f.find(e => e.classList.contains("primary")) || f[0]; if (first) first.focus(); else { dlg.tabIndex = -1; dlg.focus(); } });
+      });
+      r.removedNodes.forEach(m => {
+        if (!(m instanceof HTMLElement) || !m.classList.contains("modal")) return;
+        const el = returnTo.pop(); if (!root.childElementCount && el && el.isConnected && typeof el.focus === "function") el.focus();
+      });
+    }
+  }).observe(root, { childList: true });
+  document.addEventListener("keydown", e => {
+    const m = root.lastElementChild; if (!m) return;
+    if (e.key === "Tab") {
+      const f = focusables(m); if (!f.length) { e.preventDefault(); return; }
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && (i === -1 || i === f.length - 1)) { e.preventDefault(); f[0].focus(); }
+      return;
+    }
+    if (e.key === "Escape") {
+      const btns = [...m.querySelectorAll("button")];
+      const c = btns.find(b => /^(cancel|close|not now|no thanks|skip)\b/i.test(b.textContent.trim())) || btns.find(b => /(Cancel|No|Close)$/.test(b.id));
+      e.preventDefault(); e.stopImmediatePropagation(); if (c) c.click(); else m.remove();
+    }
+  });
+})();
 function dialog(html, cls = "") {
   const m = h("div", "modal"); const d = h("div", "dlg " + cls); d.innerHTML = html; m.append(d); $("#modalRoot").append(m);
   const close = () => { m.remove(); document.removeEventListener("keydown", onKey, true); };
@@ -1909,7 +1973,7 @@ $("#bSplit").onclick = () => busy("Splitting pages…", async () => {
 
 /* ---------------- keyboard & drag-drop ---------------- */
 document.addEventListener("keydown", e => {
-  if (currentMode !== "edit") return;
+  if (currentMode !== "edit" || $("#modalRoot").childElementCount) return;
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
   const mod = e.ctrlKey || e.metaKey;
   if (mod && e.key.toLowerCase() === "s") { e.preventDefault(); $("#bSave").click(); return; }
